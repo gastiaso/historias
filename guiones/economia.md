@@ -71,7 +71,9 @@ La distancia existe en todas las edades, pero es menor entre los jóvenes: {dist
 
 ## lecturas
 
-Estos datos no dicen quién acierta. Se pueden leer como que la derecha no reconoce una mejora o como que la izquierda la exagera. En toda la serie ha habido el mismo presidente del Gobierno, así que tampoco se puede separar la ideología de la simpatía por quien gobierna.
+Estos datos no dicen quién acierta. Puede que la derecha no vea una mejora que existe, que la izquierda vea más de la que hay, o las dos cosas a la vez. De {primer_mes} a {ultimo_mes} hubo siempre el mismo presidente del Gobierno, así que tampoco se puede separar la ideología de la simpatía por quien gobierna.
+
+Las elecciones del 29 de noviembre pueden cambiar eso. Si llega otro Gobierno, los barómetros siguientes darán una pista: si la distancia se mantiene, se estrecha o se da la vuelta.
 
 ## letra-pequena
 

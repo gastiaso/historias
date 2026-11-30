@@ -140,7 +140,7 @@ El workflow [`publicar.yml`](.github/workflows/publicar.yml) hace lo mismo en Gi
 - **Algunas preguntas empujan.** La de la intervención del Estado la enfrenta a dejar el precio a «la ley de la oferta y la demanda», una formulación que puede inclinar hacia la primera opción. En baterías de medidas mucha gente tiende a decir que sí a todo, y por eso las medidas se ordenan por saldo (a favor menos en contra).
 - **La historia de la economía usa otra ponderación.** Compara 2021 con hoy, así que lleva en toda la serie la ponderación homogénea con nivel de estudios de *Barómetro a barómetro* (`peso_estudios`). La de la vivienda usa el peso del CIS y no compara a través de noviembre de 2023.
 - **«Regular» no se lee.** En las preguntas de economía el entrevistador no ofrece esa respuesta, y se recoge cada vez menos (en la economía personal, del 18 % al 9 %). Por eso la historia no dice que la economía personal haya mejorado.
-- **Ideología y Gobierno no se pueden separar.** En toda la serie ha habido el mismo presidente del Gobierno. Los datos no dicen quién acierta al valorar la economía.
+- **Ideología y Gobierno no se pueden separar.** De enero de 2021 a octubre de 2026 hubo siempre el mismo presidente del Gobierno. Los datos no dicen quién acierta al valorar la economía. Si tras las elecciones del 29 de noviembre llega otro Gobierno, los barómetros siguientes darán una pista, no una prueba: la economía y la composición de los bloques pueden cambiar a la vez.
 - **Nada de causas.** Las historias describen quién cita la vivienda y cuándo. No explican por qué.
 
 Las conclusiones son provisionales y se revisan a medida que hay más datos.
