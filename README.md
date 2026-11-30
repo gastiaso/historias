@@ -12,6 +12,7 @@ Cada mes, el Centro de Investigaciones Sociológicas (CIS) pregunta a unas 4000 
 
 | Historia | Datos | Publicada |
 |---|---|---|
+| [**Dos países mirando la misma economía**](https://gastiaso.github.io/historias/economia/) | 63 barómetros con las preguntas de situación económica, de enero de 2021 a octubre de 2026 (260.159 entrevistas, edición [`v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10)) | Pendiente |
 | [**Cómo la vivienda se convirtió en el primer problema de España**](https://gastiaso.github.io/historias/vivienda/) | 64 barómetros, de enero de 2021 a octubre de 2026 (264.081 entrevistas, edición [`v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10)), y el *Barómetro de Vivienda 2026* (estudio 3532, avance de resultados) | 7 de noviembre de 2026 |
 
 ### La vivienda
@@ -24,6 +25,14 @@ En noviembre de 2023, el 5,6 % de los entrevistados citaba la vivienda entre los
 - **La encuesta de vivienda de junio de 2026.** Qué significa que la vivienda te perjudique: en los últimos cinco años, el 31 % de quienes tienen de 18 a 34 años ha necesitado dinero de su familia para pagar el alquiler o la hipoteca. También, quién pide que el Estado intervenga y qué apoyo tienen diez medidas, cada una con su desglose por edad, sexo, ideología, recuerdo de voto, estudios, ocupación, clase social, tamaño del municipio y religiosidad.
 
 
+### La economía
+
+El CIS pregunta cada mes por la situación económica personal y por la de España. En 2021 veía buena o muy buena la economía del país el 16,0 % de quienes se sitúan en la izquierda (del 1 al 4 en la escala ideológica) y el 8,5 % de quienes se sitúan en la derecha (del 7 al 10). En el último año, el 57,1 % y el 17,6 %. La historia sigue cómo se abre esa distancia:
+
+- **Sobre su propia economía apenas se separan.** En el último año dice que le va bien el 71,3 % de la izquierda y el 61,8 % de la derecha.
+- **A igualdad de ingresos.** En la derecha, la opinión sobre la economía del país no cambia con los ingresos del hogar: entre el 17 % y el 19 % en los seis tramos. En la izquierda sube del 40 % al 68 %.
+- **Por edad.** La distancia es menor entre los jóvenes (25,5 puntos de 18 a 24 años) que entre los mayores de 65 (45,7).
+
 ## Datos
 
 | Fichero | Contenido |
@@ -32,6 +41,15 @@ En noviembre de 2023, el 5,6 % de los entrevistados citaba la vivienda entre los
 | [`grupos.json`](https://gastiaso.github.io/historias/datos/vivienda/grupos.json) | El último año por edad, ideología y sexo, y por sexo dentro de cada edad |
 | [`puntos.json`](https://gastiaso.github.io/historias/datos/vivienda/puntos.json) | La muestra de la nube: 320 entrevistas por barómetro, sin ponderar, elegidas con semilla fija |
 | [`monografico.json`](https://gastiaso.github.io/historias/datos/vivienda/monografico.json) | *Barómetro de Vivienda 2026*: siete indicadores, 18 situaciones vividas y diez medidas, por los nueve cruces del CIS |
+
+De la historia de la economía, en `datos/economia/`:
+
+| Fichero | Contenido |
+|---|---|
+| [`serie.json`](https://gastiaso.github.io/historias/datos/economia/serie.json) | Economía de España y economía personal «buena o muy buena», mes a mes, con margen: todos los entrevistados y los tres bloques ideológicos |
+| [`grupos.json`](https://gastiaso.github.io/historias/datos/economia/grupos.json) | Por bloque en 2021 y en el último año, por ingresos del hogar, por edad y año a año |
+| [`puntos.json`](https://gastiaso.github.io/historias/datos/economia/puntos.json) | La muestra de la nube: 320 entrevistas por barómetro, elegidas en proporción a la ponderación, con semilla fija |
+| [`texto.json`](https://gastiaso.github.io/historias/datos/economia/texto.json) | Todas las cifras que cita el texto, con su margen, sus entrevistas y qué es cada una |
 
 Se pueden descargar y reutilizar con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es), citando la autoría y, siempre, la fuente original (CIS).
 
@@ -58,6 +76,7 @@ Los datos se preparan en local y se guardan en el repositorio, anclados a su edi
 
 - [`src/lib/motor/Historia.svelte`](src/lib/motor/Historia.svelte): el motor. Gráfico fijo a pantalla completa (en escritorio, a la derecha) y pasos del guion que suben por encima y cambian el estado del gráfico al cruzar una línea de la pantalla.
 - [`src/lib/vivienda/`](src/lib/vivienda/): los gráficos de la vivienda (la nube en canvas; la serie, los grupos y las medidas en SVG), sus estados, sus cifras y el panel de desglose.
+- [`src/lib/economia/`](src/lib/economia/): los gráficos de la economía (la nube en canvas; las líneas y los gráficos de filas en SVG), sus estados y sus cifras.
 - [`src/lib/guion.js`](src/lib/guion.js): lee el guion y rellena las cifras.
 - [`src/lib/motor/margenes.js`](src/lib/motor/margenes.js): los globos con el margen, el % y las entrevistas de cada dato.
 
@@ -87,10 +106,12 @@ Desde la raíz del repositorio:
 ```sh
 python datos/preparar_vivienda.py RUTA/barometros_armonizados_v2026-10.parquet
 Rscript datos/preparar_monografico.R RUTA/3532-multi_A.xlsx RUTA/3532-multi01_A.xlsx
+python datos/preparar_economia.py RUTA/barometros_armonizados_v2026-10.parquet
 ```
 
 - El primero usa pandas y pyarrow, y lee el parquet de la [versión `v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10) de *Barómetro a barómetro*. Escribe `serie.json`, `grupos.json` y `puntos.json` en `static/datos/vivienda/`.
 - El segundo usa readxl y jsonlite, y lee las tabulaciones del avance de resultados del estudio 3532 en la [web del CIS](https://www.cis.es/es/w/avance-de-resultados-del-estudio-3532-bar%C3%B3metro-de-vivienda-2026-). El segundo Excel, el de las grandes ciudades, es opcional. Escribe `monografico.json`.
+- El tercero usa pandas y pyarrow, y lee el mismo parquet. Escribe `serie.json`, `grupos.json`, `puntos.json` y `texto.json` en `static/datos/economia/`.
 
 ## Compartir
 
@@ -117,6 +138,9 @@ El workflow [`publicar.yml`](.github/workflows/publicar.yml) hace lo mismo en Gi
 - **Las dos encuestas no miden lo mismo.** Citar la vivienda sin que nadie la sugiera, como en los barómetros, no es lo mismo que responder cuando te preguntan por ella, como en el monográfico (al 87 % le preocupa mucho o bastante).
 - **La nube de entrevistas va sin ponderar.** Desde noviembre de 2023 exagera la vivienda: de media, unos 2 puntos como problema personal y 4 como problema de España. Por eso lleva el rótulo «sin ponderar».
 - **Algunas preguntas empujan.** La de la intervención del Estado la enfrenta a dejar el precio a «la ley de la oferta y la demanda», una formulación que puede inclinar hacia la primera opción. En baterías de medidas mucha gente tiende a decir que sí a todo, y por eso las medidas se ordenan por saldo (a favor menos en contra).
+- **La historia de la economía usa otra ponderación.** Compara 2021 con hoy, así que lleva en toda la serie la ponderación homogénea con nivel de estudios de *Barómetro a barómetro* (`peso_estudios`). La de la vivienda usa el peso del CIS y no compara a través de noviembre de 2023.
+- **«Regular» no se lee.** En las preguntas de economía el entrevistador no ofrece esa respuesta, y se recoge cada vez menos (en la economía personal, del 18 % al 9 %). Por eso la historia no dice que la economía personal haya mejorado.
+- **Ideología y Gobierno no se pueden separar.** En toda la serie ha habido el mismo presidente del Gobierno. Los datos no dicen quién acierta al valorar la economía.
 - **Nada de causas.** Las historias describen quién cita la vivienda y cuándo. No explican por qué.
 
 Las conclusiones son provisionales y se revisan a medida que hay más datos.
@@ -124,6 +148,8 @@ Las conclusiones son provisionales y se revisan a medida que hay más datos.
 ## Cómo citar
 
 > Astiaso Llamazares, G. (2026). *Cómo la vivienda se convirtió en el primer problema de España*. Historias con los barómetros del CIS. https://gastiaso.github.io/historias/vivienda/. CC BY 4.0. Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales (edición `v2026-10` de *Barómetro a barómetro*) y *Barómetro de Vivienda 2026* (estudio 3532, avance de resultados).
+
+> Astiaso Llamazares, G. (2026). *Dos países mirando la misma economía*. Historias con los barómetros del CIS. https://gastiaso.github.io/historias/economia/. CC BY 4.0. Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales (edición `v2026-10` de *Barómetro a barómetro*).
 
 Añade la fecha de consulta.
 

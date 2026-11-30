@@ -1,4 +1,4 @@
-// Imágenes para compartir (1200 × 630 px) en static/compartir/: sitio.png (portada) y vivienda.png (historia).
+// Imágenes para compartir (1200 × 630 px) en static/compartir/: sitio.png (portada) y una por historia (vivienda.png, economia.png).
 // Se dibujan con los datos de static/datos/, el título del guion y el nombre del sitio (src/lib/sitio.js), en una
 // página HTML que un navegador sin ventana (Edge o Chrome) convierte en PNG. Las fuentes van incrustadas.
 //
@@ -101,6 +101,58 @@ function tarjetaVivienda() {
 		<div class="url">${escapar(direccion)}/vivienda</div>`);
 }
 
+// --- La economía: título del guion y las tres líneas de «España buena» ---------------------------------------
+
+function tarjetaEconomia() {
+	const guion = leer('guiones/economia.md').toString('utf8').replace(/\r\n?/g, '\n');
+	const titulo = guion.match(/^titulo:\s*(.+)$/m)?.[1].trim();
+	if (!titulo) throw new Error('guiones/economia.md no tiene «titulo:» en la cabecera.');
+	const rotulo = (clave) => guion.match(new RegExp(`^${clave}:\\s*(.+)$`, 'm'))?.[1].trim() ?? clave;
+
+	const s = json('static/datos/economia/serie.json');
+	const año0 = Number(s.meses[0].slice(0, 4));
+	const xs = s.meses.map((m) => numeroMes(m, año0));
+	const [x0, x1, y0, y1, ymax] = [712, 1040, 168, 512, 80];
+	const d0 = xs[0] - 0.5;
+	const d1 = xs[xs.length - 1] + 0.5;
+	const X = (m) => x0 + ((m - d0) / (d1 - d0)) * (x1 - x0);
+	const Y = (v) => y1 - (v / ymax) * (y1 - y0);
+	// El mes sin preguntas de economía parte la línea.
+	const linea = (v) => {
+		let d = '';
+		let abierto = false;
+		xs.forEach((m, i) => {
+			if (v[i] == null) return (abierto = false);
+			d += `${abierto ? 'L' : 'M'}${X(m).toFixed(1)},${Y(v[i]).toFixed(1)}`;
+			abierto = true;
+		});
+		return d;
+	};
+	const rejilla = [0, 20, 40, 60, 80].map((g) =>
+		`<line x1="${x0}" x2="${x1}" y1="${Y(g)}" y2="${Y(g)}" stroke="${C.raya}"/>` +
+		`<text x="${x0 - 10}" y="${Y(g) + 5}" text-anchor="end" font-size="15" fill="${C.tinta3}">${g}${g === 80 ? ' %' : ''}</text>`).join('');
+	const años = [año0, año0 + Math.floor(xs[xs.length - 1] / 12)].map((a, k) =>
+		`<text x="${k ? x1 : x0}" y="${y1 + 26}" text-anchor="${k ? 'end' : 'start'}" font-size="15" fill="${C.tinta3}">${a}</text>`).join('');
+	const BLOQUES = [['izq', 'izquierda', 1], ['centro', 'centro', 0.6], ['der', 'derecha', 0.36]];
+	const lineas = BLOQUES.map(([b, , op]) =>
+		`<path d="${linea(s.bloques[b].esp.v)}" fill="none" stroke="${C.teja}" stroke-opacity="${op}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`).join('');
+	// Nombre de cada bloque al final de su línea, a la altura de su media del último año.
+	const finales = BLOQUES.map(([b, clave]) => ({ t: rotulo(clave), y: Y(s.ultimo[b].esp.v) })).sort((p, q) => p.y - q.y);
+	for (let i = 1; i < finales.length; i++) if (finales[i].y - finales[i - 1].y < 22) finales[i].y = finales[i - 1].y + 22;
+	const nombres = finales.map((f) =>
+		`<text x="${x1 + 10}" y="${f.y + 5}" font-size="15" font-weight="600" fill="${C.tinta}">${escapar(f.t)}</text>`).join('');
+
+	const svg = `<svg width="${ANCHO}" height="${ALTO}">
+		<line x1="${x0}" x2="${x0 + 26}" y1="${y0 - 44}" y2="${y0 - 44}" stroke="${C.teja}" stroke-width="3"/>
+		<text x="${x0 + 36}" y="${y0 - 39}" font-size="16" font-weight="600" fill="${C.tinta}">${escapar(rotulo('espana'))}</text>
+		${rejilla}${años}${lineas}${nombres}
+	</svg>`;
+
+	return pagina(`${svg}
+		<div class="texto"><p class="k">${escapar(NOMBRE)}</p><h1>${escapar(titulo)}</h1></div>
+		<div class="url">${escapar(direccion)}/economia</div>`);
+}
+
 // --- El sitio: nombre, descripción y la nube gris de entrevistas ------------------------------------------
 
 function tarjetaSitio() {
@@ -143,6 +195,7 @@ function fotografiar(nombre, html) {
 try {
 	fotografiar('sitio', tarjetaSitio());
 	fotografiar('vivienda', tarjetaVivienda());
+	fotografiar('economia', tarjetaEconomia());
 } finally {
 	rmSync(temporal, { recursive: true, force: true });
 }
