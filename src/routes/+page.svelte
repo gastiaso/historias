@@ -1,16 +1,17 @@
 <script>
 	import { base } from '$app/paths';
 	import Compartir from '$lib/Compartir.svelte';
-	import { NOMBRE, DESCRIPCION } from '$lib/sitio.js';
+	import { NOMBRE, LEMA, DESCRIPCION } from '$lib/sitio.js';
 
 	let { data } = $props();
 </script>
 
-<Compartir titulo={NOMBRE} descripcion={DESCRIPCION} imagen="sitio.png"
+<Compartir titulo="{NOMBRE} · {LEMA}" descripcion={DESCRIPCION} imagen="sitio.png"
 	alt="Nube de puntos gris: cada punto, una persona entrevistada en los barómetros del CIS desde 2021" />
 
 <div class="columna portada">
 	<h1>{NOMBRE}</h1>
+	<p class="lema rotulo">{LEMA}</p>
 	<p class="entradilla">{DESCRIPCION}</p>
 
 	<ul class="historias">
@@ -34,7 +35,12 @@
 
 	h1 {
 		font-size: clamp(2.25rem, 1.4rem + 4vw, 3.5rem);
-		margin-bottom: 1rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.lema {
+		color: var(--teja);
+		margin: 0 0 1.25rem;
 	}
 
 	.entradilla {

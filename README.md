@@ -1,4 +1,6 @@
-# Historias con los barómetros del CIS
+# Contando datos
+
+*Historias visuales con fuentes públicas.*
 
 **Historias para leer con scroll, contadas con los barómetros del CIS: el gráfico cambia mientras avanza el texto.**
 
@@ -147,9 +149,9 @@ Las conclusiones son provisionales y se revisan a medida que hay más datos.
 
 ## Cómo citar
 
-> Astiaso Llamazares, G. (2026). *Cómo la vivienda se convirtió en el primer problema de España*. Historias con los barómetros del CIS. https://gastiaso.github.io/historias/vivienda/. CC BY 4.0. Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales (edición `v2026-10` de *Barómetro a barómetro*) y *Barómetro de Vivienda 2026* (estudio 3532, avance de resultados).
+> Astiaso Llamazares, G. (2026). *Cómo la vivienda se convirtió en el primer problema de España*. Contando datos. https://gastiaso.github.io/historias/vivienda/. CC BY 4.0. Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales (edición `v2026-10` de *Barómetro a barómetro*) y *Barómetro de Vivienda 2026* (estudio 3532, avance de resultados).
 
-> Astiaso Llamazares, G. (2026). *Dos países mirando la misma economía*. Historias con los barómetros del CIS. https://gastiaso.github.io/historias/economia/. CC BY 4.0. Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales (edición `v2026-10` de *Barómetro a barómetro*).
+> Astiaso Llamazares, G. (2026). *Dos países mirando la misma economía*. Contando datos. https://gastiaso.github.io/historias/economia/. CC BY 4.0. Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales (edición `v2026-10` de *Barómetro a barómetro*).
 
 Añade la fecha de consulta.
 

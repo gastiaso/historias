@@ -13,7 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { NOMBRE, DESCRIPCION, URL_SITIO } from '../src/lib/sitio.js';
+import { NOMBRE, LEMA, DESCRIPCION, URL_SITIO } from '../src/lib/sitio.js';
 import { azarFijo, numeroMes } from '../src/lib/graficos/comun.js';
 
 const ANCHO = 1200;
@@ -54,6 +54,7 @@ html,body{margin:0;width:${ANCHO}px;height:${ALTO}px;overflow:hidden;background:
 .texto{position:absolute;left:64px;top:62px;width:560px}
 .k{font:600 17px/1.3 PublicSans;letter-spacing:.08em;text-transform:uppercase;color:${C.tinta3};margin:0}
 h1{font:500 58px/1.07 Newsreader;letter-spacing:-.01em;margin:18px 0 0;font-optical-sizing:auto}
+.l{font:600 19px/1.3 PublicSans;letter-spacing:.06em;text-transform:uppercase;color:${C.teja};margin:16px 0 0}
 .d{font:400 25px/1.36 Newsreader;color:${C.tinta2};margin:22px 0 0}
 .url{position:absolute;left:64px;bottom:52px;font:500 19px/1 PublicSans;color:${C.tinta2}}
 svg{position:absolute;left:0;top:0}
@@ -153,7 +154,7 @@ function tarjetaEconomia() {
 		<div class="url">${escapar(direccion)}/economia</div>`);
 }
 
-// --- El sitio: nombre, descripción y la nube gris de entrevistas ------------------------------------------
+// --- El sitio: nombre, lema, descripción y la nube gris de entrevistas ------------------------------------------
 
 function tarjetaSitio() {
 	const p = json('static/datos/vivienda/puntos.json');
@@ -167,7 +168,7 @@ function tarjetaSitio() {
 		puntos += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.7"/>`;
 	}
 	return pagina(`<svg width="${ANCHO}" height="${ALTO}"><g fill="${C.nube}">${puntos}</g></svg>
-		<div class="texto"><h1>${escapar(NOMBRE)}</h1><p class="d">${escapar(DESCRIPCION)}</p></div>
+		<div class="texto"><h1>${escapar(NOMBRE)}</h1><p class="l">${escapar(LEMA)}</p><p class="d">${escapar(DESCRIPCION)}</p></div>
 		<div class="url">${escapar(direccion)}</div>`);
 }
 

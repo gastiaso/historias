@@ -13,7 +13,7 @@ CC BY 4.0 permite copiar, redistribuir, transformar y usar los textos, los gráf
 
 Fórmula sugerida para una historia, un gráfico o una cifra:
 
-> Guillermo Astiaso Llamazares, *Cómo la vivienda se convirtió en el primer problema de España*, Historias con los barómetros del CIS, https://gastiaso.github.io/historias/vivienda/ (CC BY 4.0). Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales de enero de 2021 a octubre de 2026 y *Barómetro de Vivienda 2026* (estudio 3532, avance de resultados del 8 de octubre de 2026). Consultado el [fecha].
+> Guillermo Astiaso Llamazares, *Cómo la vivienda se convirtió en el primer problema de España*, Contando datos, https://gastiaso.github.io/historias/vivienda/ (CC BY 4.0). Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales de enero de 2021 a octubre de 2026 y *Barómetro de Vivienda 2026* (estudio 3532, avance de resultados del 8 de octubre de 2026). Consultado el [fecha].
 
 Al reutilizar un gráfico o una cifra, conviene conservar las cautelas que la historia pone junto a ellos: rupturas de serie, cuestionarios con preguntas previas sobre vivienda, márgenes aproximados del monográfico. No es una condición de la licencia, pero sin ellas es fácil desvirtuar el sentido de la información, y eso sí lo prohíben las condiciones del CIS.
 
