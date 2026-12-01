@@ -12,7 +12,7 @@ Cada mes, el Centro de Investigaciones Sociológicas (CIS) pregunta a unas 4000 
 
 | Historia | Datos | Publicada |
 |---|---|---|
-| [**Dos países mirando la misma economía**](https://gastiaso.github.io/historias/economia/) | 63 barómetros con las preguntas de situación económica, de enero de 2021 a octubre de 2026 (260.159 entrevistas, edición [`v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10)) | Pendiente |
+| [**Dos países mirando la misma economía**](https://gastiaso.github.io/historias/economia/) | 63 barómetros con las preguntas de situación económica, de enero de 2021 a octubre de 2026 (260.159 entrevistas, edición [`v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10)) | 1 de diciembre de 2026 |
 | [**Cómo la vivienda se convirtió en el primer problema de España**](https://gastiaso.github.io/historias/vivienda/) | 64 barómetros, de enero de 2021 a octubre de 2026 (264.081 entrevistas, edición [`v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10)), y el *Barómetro de Vivienda 2026* (estudio 3532, avance de resultados) | 7 de noviembre de 2026 |
 
 ### La vivienda
