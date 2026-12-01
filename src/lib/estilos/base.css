@@ -168,6 +168,12 @@ a:hover {
 	font-weight: 700;
 }
 
+/* Historia de jóvenes: la distancia entre dos grupos, en teja como en sus gráficos. */
+.distancia {
+	color: var(--teja);
+	font-weight: 700;
+}
+
 .num {
 	font-variant-numeric: tabular-nums;
 }

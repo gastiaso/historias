@@ -23,7 +23,9 @@ const clave = (tabla, g) => {
 /**
  * tipo: 'esp' y 'per' son porcentajes de vivienda (problema de España y personal), que salen en su color;
  * 'pct' es otro porcentaje, sin color; null es una cifra que ya viene escrita (un número, un mes).
- * @typedef {{ tipo: 'esp' | 'per' | 'pct' | null, v?: number, lo?: number, hi?: number, n?: number, texto?: string, nota: string }} Cifra
+ * Las cifras ya escritas pueden traer además dos (el texto con dos decimales), margen (el texto de su globo) y
+ * clase (la del <span>); las usa la historia de jóvenes.
+ * @typedef {{ tipo: 'esp' | 'per' | 'pct' | null, v?: number, lo?: number, hi?: number, n?: number, texto?: string, nota: string, dos?: string, margen?: string, clase?: string }} Cifra
  */
 
 /** @returns {Record<string, Cifra>} */
