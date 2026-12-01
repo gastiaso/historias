@@ -1,9 +1,11 @@
-// Imágenes para compartir (1200 × 630 px) en static/compartir/: sitio.png (portada) y una por historia (vivienda.png, economia.png).
+// Imágenes para compartir (1200 × 630 px) en static/compartir/: sitio.png (portada) y una por historia (vivienda.png,
+// economia.png, jovenes.png).
 // Se dibujan con los datos de static/datos/, el título del guion y el nombre del sitio (src/lib/sitio.js), en una
 // página HTML que un navegador sin ventana (Edge o Chrome) convierte en PNG. Las fuentes van incrustadas.
 //
 // Uso, desde la carpeta historias:
-//   npm run compartir
+//   npm run compartir                 (todas)
+//   npm run compartir -- jovenes      (solo las que se nombran)
 // Si el navegador no está en su sitio habitual, se indica con la variable NAVEGADOR (ruta al ejecutable).
 //
 // Hay que volver a generarlas si cambia el título del guion, el nombre del sitio o los datos.
@@ -55,6 +57,7 @@ html,body{margin:0;width:${ANCHO}px;height:${ALTO}px;overflow:hidden;background:
 .k{font:600 17px/1.3 PublicSans;letter-spacing:.08em;text-transform:uppercase;color:${C.tinta3};margin:0}
 h1{font:500 58px/1.07 Newsreader;letter-spacing:-.01em;margin:18px 0 0;font-optical-sizing:auto}
 .l{font:600 19px/1.3 PublicSans;letter-spacing:.06em;text-transform:uppercase;color:${C.teja};margin:16px 0 0}
+h1.largo{font-size:52px}
 .d{font:400 25px/1.36 Newsreader;color:${C.tinta2};margin:22px 0 0}
 .url{position:absolute;left:64px;bottom:52px;font:500 19px/1 PublicSans;color:${C.tinta2}}
 svg{position:absolute;left:0;top:0}
@@ -154,6 +157,56 @@ function tarjetaEconomia() {
 		<div class="url">${escapar(direccion)}/economia</div>`);
 }
 
+// --- Jóvenes: título del guion y las medias de hombres y mujeres de 18 a 24 años, con la distancia en teja ------
+
+function tarjetaJovenes() {
+	const guion = leer('guiones/jovenes.md').toString('utf8').replace(/\r\n?/g, '\n');
+	const titulo = guion.match(/^titulo:\s*(.+)$/m)?.[1].trim();
+	if (!titulo) throw new Error('guiones/jovenes.md no tiene «titulo:» en la cabecera.');
+	if (titulo.includes('{')) throw new Error('El título del guion lleva cifras entre llaves: la imagen solo admite texto.');
+	const rotulo = (clave) => guion.match(new RegExp(`^${clave}:\\s*(.+)$`, 'm'))?.[1].trim() ?? clave;
+
+	const s = json('static/datos/jovenes/serie.json');
+	const n = s.semestres.length;
+	const [x0, x1, y0, y1, d0, d1] = [712, 1040, 150, 520, 3.5, 6];
+	const X = (i) => x0 + ((i + 0.5) / n) * (x1 - x0);
+	const Y = (v) => y1 - ((v - d0) / (d1 - d0)) * (y1 - y0);
+	const punto = (i, v) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`;
+	const h = s.jovenes.h.v;
+	const m = s.jovenes.m.v;
+	// El último semestre, con menos barómetros, va discontinuo, como en la historia.
+	const corto = s.barometros[n - 1] < Math.min(...s.barometros.slice(0, -1));
+	const hasta = corto ? n - 2 : n - 1;
+	const linea = (v) => v.slice(0, hasta + 1).map((x, i) => `${i ? 'L' : 'M'}${punto(i, x)}`).join('');
+	const cola = (v) => (corto ? `<path d="M${punto(n - 2, v[n - 2])}L${punto(n - 1, v[n - 1])}" fill="none" stroke="${C.tinta}" stroke-width="3" stroke-dasharray="6 5"/>` : '');
+	const relleno = `M${h.map((x, i) => punto(i, x)).join('L')}L${m.map((x, i) => punto(i, x)).reverse().join('L')}Z`;
+	const rejilla = [4, 5, 6].map((g) =>
+		`<line x1="${x0}" x2="${x1}" y1="${Y(g)}" y2="${Y(g)}" stroke="${C.raya}"/>` +
+		`<text x="${x0 - 10}" y="${Y(g) + 5}" text-anchor="end" font-size="15" fill="${C.tinta3}">${g}</text>`).join('');
+	const años = [s.semestres[0], s.semestres[n - 1]].map((t, k) =>
+		`<text x="${k ? x1 : x0}" y="${y1 + 26}" text-anchor="${k ? 'end' : 'start'}" font-size="15" fill="${C.tinta3}">${t.slice(0, 4)}</text>`).join('');
+	const marcas = (v, lleno) => v.map((x, i) =>
+		`<circle cx="${X(i).toFixed(1)}" cy="${Y(x).toFixed(1)}" r="5" fill="${lleno ? C.tinta : C.papel}" stroke="${lleno ? C.papel : C.tinta}" stroke-width="${lleno ? 1 : 2}"/>`).join('');
+	const nombre = (t, v) => `<text x="${x1 + 14}" y="${Y(v) + 5}" font-size="16" font-weight="600" fill="${C.tinta}">${escapar(t)}</text>`;
+
+	const svg = `<svg width="${ANCHO}" height="${ALTO}">
+		<rect x="${x0}" y="${y0 - 52}" width="26" height="14" fill="${C.banda}"/>
+		<text x="${x0 + 36}" y="${y0 - 39}" font-size="16" font-weight="600" fill="${C.tinta}">${escapar(rotulo('distancia'))}</text>
+		${rejilla}${años}
+		<line x1="${x0}" x2="${x1}" y1="${Y(5.5)}" y2="${Y(5.5)}" stroke="${C.tinta3}" stroke-dasharray="5 4"/>
+		<path d="${relleno}" fill="${C.banda}"/>
+		<path d="${linea(h)}" fill="none" stroke="${C.tinta}" stroke-width="3" stroke-linejoin="round"/>
+		<path d="${linea(m)}" fill="none" stroke="${C.tinta}" stroke-width="3" stroke-linejoin="round"/>
+		${cola(h)}${cola(m)}
+		${marcas(h, true)}${marcas(m, false)}
+		${nombre(rotulo('hombres'), h[n - 1])}${nombre(rotulo('mujeres'), m[n - 1])}
+	</svg>`;
+
+	return pagina(`${svg}
+		<div class="texto"><p class="k">${escapar(NOMBRE)}</p><h1 class="largo">${escapar(titulo)}</h1></div>
+		<div class="url">${escapar(direccion)}/jovenes</div>`);
+}
+
 // --- El sitio: nombre, lema, descripción y la nube gris de entrevistas ------------------------------------------
 
 function tarjetaSitio() {
@@ -193,10 +246,14 @@ function fotografiar(nombre, html) {
 	console.log(`static/compartir/${nombre}.png · ${w} × ${h} · ${Math.round(png.length / 1024)} KB`);
 }
 
+const TARJETAS = { sitio: tarjetaSitio, vivienda: tarjetaVivienda, economia: tarjetaEconomia, jovenes: tarjetaJovenes };
+const pedidas = process.argv.slice(2);
+for (const p of pedidas) if (!(p in TARJETAS)) throw new Error(`No hay imagen «${p}». Las que hay: ${Object.keys(TARJETAS).join(', ')}.`);
+
 try {
-	fotografiar('sitio', tarjetaSitio());
-	fotografiar('vivienda', tarjetaVivienda());
-	fotografiar('economia', tarjetaEconomia());
+	for (const [nombre, tarjeta] of Object.entries(TARJETAS)) {
+		if (!pedidas.length || pedidas.includes(nombre)) fotografiar(nombre, tarjeta());
+	}
 } finally {
 	rmSync(temporal, { recursive: true, force: true });
 }

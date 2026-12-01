@@ -14,6 +14,7 @@ Cada mes, el Centro de Investigaciones Sociológicas (CIS) pregunta a unas 4000 
 
 | Historia | Datos | Publicada |
 |---|---|---|
+| [**¿Chicos de derechas, chicas de izquierdas? No son ellas: son ellos**](https://gastiaso.github.io/historias/jovenes/) | 64 barómetros, de enero de 2021 a octubre de 2026: las 16.547 entrevistas a personas de 18 a 24 años y, para comparar, las de las demás edades (edición [`v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10)) | Pendiente |
 | [**Dos países mirando la misma economía**](https://gastiaso.github.io/historias/economia/) | 63 barómetros con las preguntas de situación económica, de enero de 2021 a octubre de 2026 (260.159 entrevistas, edición [`v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10)) | 1 de diciembre de 2026 |
 | [**Cómo la vivienda se convirtió en el primer problema de España**](https://gastiaso.github.io/historias/vivienda/) | 64 barómetros, de enero de 2021 a octubre de 2026 (264.081 entrevistas, edición [`v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10)), y el *Barómetro de Vivienda 2026* (estudio 3532, avance de resultados) | 7 de noviembre de 2026 |
 
@@ -35,6 +36,15 @@ El CIS pregunta cada mes por la situación económica personal y por la de Espa�
 - **A igualdad de ingresos.** En la derecha, la opinión sobre la economía del país no cambia con los ingresos del hogar: entre el 17 % y el 19 % en los seis tramos. En la izquierda sube del 40 % al 68 %.
 - **Por edad.** La distancia es menor entre los jóvenes (25,5 puntos de 18 a 24 años) que entre los mayores de 65 (45,7).
 
+### Los jóvenes
+
+El CIS pide a cada entrevistado que se sitúe en una escala del 1 (izquierda) al 10 (derecha). En el último año, los hombres de 18 a 24 años se sitúan de media en el 5,4 y las mujeres en el 4,2. En 2021 los separaban 0,5 puntos; ahora, 1,1. La historia sigue esa distancia por semestres y cuenta quién se ha movido:
+
+- **Ellos.** De 2021 al último año, la media de ellos sube 0,6 puntos (±0,2); la de ellas no cambia más allá del margen (−0,1 ±0,2). La derecha (del 7 al 10) pasa del 21 % al 34 % de ellos, tantos como la izquierda.
+- **No es solo cosa de los más jóvenes.** De 25 a 34 años, la distancia pasa de 0,3 a 0,8 puntos. Entre los mayores de 65 va al revés.
+- **Abuelos y nietos.** En 2021, los hombres de 18 a 24 años y los de 65 y más estaban en el mismo punto (4,8). Hoy, en el 5,4 y el 4,4.
+- **Religión.** De 18 a 24 años, quienes se declaran católicos suben del 34,6 % al 39,2 %, a contracorriente de los mayores de 35. Toda la subida es de ellos (del 32,1 % al 42,4 %), y algo menos de la mitad se explica porque hay más jóvenes de derecha.
+
 ## Datos
 
 | Fichero | Contenido |
@@ -53,9 +63,20 @@ De la historia de la economía, en `datos/economia/`:
 | [`puntos.json`](https://gastiaso.github.io/historias/datos/economia/puntos.json) | La muestra de la nube: 320 entrevistas por barómetro, elegidas en proporción a la ponderación, con semilla fija |
 | [`texto.json`](https://gastiaso.github.io/historias/datos/economia/texto.json) | Todas las cifras que cita el texto, con su margen, sus entrevistas y qué es cada una |
 
+De la historia de los jóvenes, en `datos/jovenes/`:
+
+| Fichero | Contenido |
+|---|---|
+| [`serie.json`](https://gastiaso.github.io/historias/datos/jovenes/serie.json) | Autoubicación media de hombres y mujeres de 18 a 24 años por semestres, con margen y entrevistas, la distancia entre los dos y la media de los hombres de 65 y más |
+| [`grupos.json`](https://gastiaso.github.io/historias/datos/jovenes/grupos.json) | Izquierda, centro y derecha por sexo; la distancia entre sexos por edad y por año de nacimiento; católicos por edad y por sexo, y dentro de cada bloque ideológico |
+| [`puntos.json`](https://gastiaso.github.io/historias/datos/jovenes/puntos.json) | La muestra de la nube: 120 entrevistas de 18 a 24 años por barómetro, elegidas en proporción a la ponderación (muestreo sistemático), con semilla fija |
+| [`texto.json`](https://gastiaso.github.io/historias/datos/jovenes/texto.json) | Todas las cifras que cita el texto, con su margen, sus entrevistas y qué es cada una |
+
 Se pueden descargar y reutilizar con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es), citando la autoría y, siempre, la fuente original (CIS).
 
 **Cómo se mide en los barómetros.** Porcentaje de entrevistados que citan la vivienda entre sus hasta tres menciones, con el peso del CIS. La base es quien da una primera mención (también NS/NC); el margen es el intervalo de Wilson al 95 % sobre el tamaño efectivo. Es el mismo método que *Barómetro a barómetro*, y coincide con lo publicado por el CIS (por ejemplo, el 55,7 % de octubre de 2026).
+
+**Cómo se mide la ideología.** Media de la escala de autoubicación (1 a 10) entre quienes se sitúan en ella, con la ponderación homogénea con nivel de estudios. El margen al 95 % es normal sobre el tamaño efectivo; el de la distancia entre dos grupos suma las varianzas de los dos. Los porcentajes, como en las otras historias.
 
 **Cómo se mide en el monográfico.** Sin microdatos publicados, los conteos ponderados se reconstruyen a partir de las tabulaciones del avance (porcentaje por base de cada columna), así que agrupar edades o tramos de ideología es exacto. El efecto de diseño se estima a partir de la sobremuestra urbana (1,347; el método está al principio de [`preparar_monografico.R`](datos/preparar_monografico.R)).
 
@@ -79,6 +100,7 @@ Los datos se preparan en local y se guardan en el repositorio, anclados a su edi
 - [`src/lib/motor/Historia.svelte`](src/lib/motor/Historia.svelte): el motor. Gráfico fijo a pantalla completa (en escritorio, a la derecha) y pasos del guion que suben por encima y cambian el estado del gráfico al cruzar una línea de la pantalla.
 - [`src/lib/vivienda/`](src/lib/vivienda/): los gráficos de la vivienda (la nube en canvas; la serie, los grupos y las medidas en SVG), sus estados, sus cifras y el panel de desglose.
 - [`src/lib/economia/`](src/lib/economia/): los gráficos de la economía (la nube en canvas; las líneas y los gráficos de filas en SVG), sus estados y sus cifras.
+- [`src/lib/jovenes/`](src/lib/jovenes/): los gráficos de los jóvenes (la nube en canvas; las líneas, las barras y los gráficos de filas en SVG), qué dibuja cada estado (`vistas.js`) y sus cifras.
 - [`src/lib/guion.js`](src/lib/guion.js): lee el guion y rellena las cifras.
 - [`src/lib/motor/margenes.js`](src/lib/motor/margenes.js): los globos con el margen, el % y las entrevistas de cada dato.
 
@@ -90,6 +112,7 @@ Todo el texto de una historia está en un solo archivo, [`guiones/vivienda.md`](
 
 - cada `## nombre` es un paso, y el nombre dice qué muestra el gráfico (`nube`, `linea`, `edad`…);
 - las cifras se escriben entre llaves: `{esp_media}` da «43,6 %», `{esp_media:0}` da «44 %» y `{esp_media:margen}` da «42,9–44,2 %»;
+- en la historia de los jóvenes, las medias y distancias de la escala ideológica salen con un decimal (`{ideo_h_18_24_ult}` da «5,4») y con dos si se pide (`{ideo_h_18_24_ult:2}` da «5,37»);
 - el apartado final `## rotulos` lleva los textos cortos de los gráficos (leyendas, notas, fuente).
 
 Para verlo mientras se escribe:
@@ -109,11 +132,13 @@ Desde la raíz del repositorio:
 python datos/preparar_vivienda.py RUTA/barometros_armonizados_v2026-10.parquet
 Rscript datos/preparar_monografico.R RUTA/3532-multi_A.xlsx RUTA/3532-multi01_A.xlsx
 python datos/preparar_economia.py RUTA/barometros_armonizados_v2026-10.parquet
+python datos/preparar_jovenes.py RUTA/barometros_armonizados_v2026-10.parquet
 ```
 
 - El primero usa pandas y pyarrow, y lee el parquet de la [versión `v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10) de *Barómetro a barómetro*. Escribe `serie.json`, `grupos.json` y `puntos.json` en `static/datos/vivienda/`.
 - El segundo usa readxl y jsonlite, y lee las tabulaciones del avance de resultados del estudio 3532 en la [web del CIS](https://www.cis.es/es/w/avance-de-resultados-del-estudio-3532-bar%C3%B3metro-de-vivienda-2026-). El segundo Excel, el de las grandes ciudades, es opcional. Escribe `monografico.json`.
 - El tercero usa pandas y pyarrow, y lee el mismo parquet. Escribe `serie.json`, `grupos.json`, `puntos.json` y `texto.json` en `static/datos/economia/`.
+- El cuarto, igual, en `static/datos/jovenes/`. Falla si la nube se aleja de las cifras del texto (más de una décima en la media de cada sexo).
 
 ## Compartir
 
@@ -123,9 +148,10 @@ Las imágenes para compartir (1200 × 630) están en `static/compartir/` y se ge
 
 ```sh
 npm run compartir
+npm run compartir -- jovenes
 ```
 
-Usan Edge o Chrome sin ventana; si no están en su sitio habitual, la ruta se indica con la variable `NAVEGADOR`. Hay que volver a generarlas si cambia el título del guion, el nombre del sitio o los datos.
+La segunda forma genera solo las que se nombran. Usan Edge o Chrome sin ventana; si no están en su sitio habitual, la ruta se indica con la variable `NAVEGADOR`. Hay que volver a generarlas si cambia el título del guion, el nombre del sitio o los datos.
 
 ## Construir y publicar
 
@@ -143,13 +169,19 @@ El workflow [`publicar.yml`](.github/workflows/publicar.yml) hace lo mismo en Gi
 - **La historia de la economía usa otra ponderación.** Compara 2021 con hoy, así que lleva en toda la serie la ponderación homogénea con nivel de estudios de *Barómetro a barómetro* (`peso_estudios`). La de la vivienda usa el peso del CIS y no compara a través de noviembre de 2023.
 - **«Regular» no se lee.** En las preguntas de economía el entrevistador no ofrece esa respuesta, y se recoge cada vez menos (en la economía personal, del 18 % al 9 %). Por eso la historia no dice que la economía personal haya mejorado.
 - **Ideología y Gobierno no se pueden separar.** De enero de 2021 a octubre de 2026 hubo siempre el mismo presidente del Gobierno. Los datos no dicen quién acierta al valorar la economía. Si tras las elecciones del 29 de noviembre llega otro Gobierno, los barómetros siguientes darán una pista, no una prueba: la economía y la composición de los bloques pueden cambiar a la vez.
-- **Nada de causas.** Las historias describen quién cita la vivienda y cuándo. No explican por qué.
+- **Pocas entrevistas de jóvenes.** Hay unas 260 entrevistas de 18 a 24 años por barómetro, así que la historia de los jóvenes las agrupa por semestres (de 374 a 950 por sexo). El último semestre de la serie solo tiene tres barómetros y va con trazo discontinuo; las cifras del texto usan el último año.
+- **Cada vez es más difícil entrevistar a mujeres jóvenes.** Eran el 49 % de los entrevistados de 18 a 24 años en 2021 y el 40 % en 2026. La ponderación lo compensa dándoles más peso, y eso hace sus cifras menos estables.
+- **Cambios de método en la escala ideológica.** El CIS cambió el enunciado de la pregunta en octubre de 2023 y la definición de estudios con que pondera en enero de 2024. La línea no se corta, pero lleva una marca. El desplazamiento de 2024 aparece también sin ponderar y casi no afecta a la distancia entre ellos y ellas.
+- **Generación y edad no se separan del todo.** Que la distancia sea mayor cuanto más joven es la generación puede deberse al año de nacimiento o a la edad. Dentro de cada generación también crece, y por eso la historia dice que los datos «apuntan» a las dos cosas.
+- **Nada de causas.** Las historias describen quién cita la vivienda y cuándo, o dónde se sitúa cada grupo. No explican por qué.
 
 Las conclusiones son provisionales y se revisan a medida que hay más datos.
 
 ## Cómo citar
 
 > Astiaso Llamazares, G. (2026). *Cómo la vivienda se convirtió en el primer problema de España*. Contando datos. https://gastiaso.github.io/historias/vivienda/. CC BY 4.0. Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales (edición `v2026-10` de *Barómetro a barómetro*) y *Barómetro de Vivienda 2026* (estudio 3532, avance de resultados).
+
+> Astiaso Llamazares, G. (2026). *¿Chicos de derechas, chicas de izquierdas? No son ellas: son ellos*. Contando datos. https://gastiaso.github.io/historias/jovenes/. CC BY 4.0. Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales (edición `v2026-10` de *Barómetro a barómetro*).
 
 > Astiaso Llamazares, G. (2026). *Dos países mirando la misma economía*. Contando datos. https://gastiaso.github.io/historias/economia/. CC BY 4.0. Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales (edición `v2026-10` de *Barómetro a barómetro*).
 
