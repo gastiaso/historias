@@ -75,7 +75,7 @@ function rellenar(texto, cifras, donde, html = true) {
 		const c = cifras[nombre];
 		if (!c) {
 			const p = parecidos(nombre, Object.keys(cifras)).map((n) => `{${n}}`);
-			throw new Error(`${lugar}: no hay ninguna cifra llamada «${nombre}».${p.length ? ` ¿Querías decir ${p.join(', ')}?` : ''} La lista completa está en src/lib/vivienda/cifras.js y, cuando el guion no tiene errores, al pie de la historia.`);
+			throw new Error(`${lugar}: no hay ninguna cifra llamada «${nombre}».${p.length ? ` ¿Querías decir ${p.join(', ')}?` : ''} La lista completa aparece al pie de la historia cuando el guion no tiene errores.`);
 		}
 		const x = prepararCifra(c, mod, lugar);
 		if (!html) return x.texto;

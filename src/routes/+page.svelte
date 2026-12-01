@@ -54,6 +54,10 @@
 		transition: box-shadow 0.2s;
 	}
 
+	.historias .tarjeta + .tarjeta {
+		margin-top: 1rem;
+	}
+
 	.enlace {
 		display: block;
 		padding: 16px 18px 18px;
