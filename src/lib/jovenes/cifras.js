@@ -27,7 +27,8 @@ export function cifrasJovenes(texto) {
 			continue;
 		}
 		if (!d.escala || !d.uno) {
-			c[nombre] = { tipo: null, texto: d.texto, nota };
+			// Los porcentajes ya escritos (los contrafactuales) traen un espacio normal antes de «%»: que no se parta.
+			c[nombre] = { tipo: null, texto: d.texto.replace(/ %/g, ' %'), nota };
 			continue;
 		}
 		// texto.json ya trae las dos formas: «uno» (un decimal) y «texto» (dos). Las distancias sin signo vienen en
