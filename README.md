@@ -14,7 +14,7 @@ Cada mes, el Centro de Investigaciones Sociológicas (CIS) pregunta a unas 4000 
 
 | Historia | Datos | Publicada |
 |---|---|---|
-| [**¿Chicos de derechas, chicas de izquierdas? No son ellas: son ellos**](https://gastiaso.github.io/historias/jovenes/) | 64 barómetros, de enero de 2021 a octubre de 2026: las 16.547 entrevistas a personas de 18 a 24 años y, para comparar, las de las demás edades (edición [`v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10)) | Pendiente |
+| [**¿Chicos de derechas, chicas de izquierdas?**](https://gastiaso.github.io/historias/jovenes/) | 64 barómetros, de enero de 2021 a octubre de 2026: las 16.547 entrevistas a personas de 18 a 24 años y, para comparar, las de las demás edades (edición [`v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10)) | Pendiente |
 | [**Dos países mirando la misma economía**](https://gastiaso.github.io/historias/economia/) | 63 barómetros con las preguntas de situación económica, de enero de 2021 a octubre de 2026 (260.159 entrevistas, edición [`v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10)) | 1 de diciembre de 2026 |
 | [**Cómo la vivienda se convirtió en el primer problema de España**](https://gastiaso.github.io/historias/vivienda/) | 64 barómetros, de enero de 2021 a octubre de 2026 (264.081 entrevistas, edición [`v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10)), y el *Barómetro de Vivienda 2026* (estudio 3532, avance de resultados) | 7 de noviembre de 2026 |
 
@@ -181,7 +181,7 @@ Las conclusiones son provisionales y se revisan a medida que hay más datos.
 
 > Astiaso Llamazares, G. (2026). *Cómo la vivienda se convirtió en el primer problema de España*. Contando datos. https://gastiaso.github.io/historias/vivienda/. CC BY 4.0. Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales (edición `v2026-10` de *Barómetro a barómetro*) y *Barómetro de Vivienda 2026* (estudio 3532, avance de resultados).
 
-> Astiaso Llamazares, G. (2026). *¿Chicos de derechas, chicas de izquierdas? No son ellas: son ellos*. Contando datos. https://gastiaso.github.io/historias/jovenes/. CC BY 4.0. Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales (edición `v2026-10` de *Barómetro a barómetro*).
+> Astiaso Llamazares, G. (2026). *¿Chicos de derechas, chicas de izquierdas?* Contando datos. https://gastiaso.github.io/historias/jovenes/. CC BY 4.0. Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales (edición `v2026-10` de *Barómetro a barómetro*).
 
 > Astiaso Llamazares, G. (2026). *Dos países mirando la misma economía*. Contando datos. https://gastiaso.github.io/historias/economia/. CC BY 4.0. Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales (edición `v2026-10` de *Barómetro a barómetro*).
 

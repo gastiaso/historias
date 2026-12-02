@@ -57,7 +57,6 @@ html,body{margin:0;width:${ANCHO}px;height:${ALTO}px;overflow:hidden;background:
 .k{font:600 17px/1.3 PublicSans;letter-spacing:.08em;text-transform:uppercase;color:${C.tinta3};margin:0}
 h1{font:500 58px/1.07 Newsreader;letter-spacing:-.01em;margin:18px 0 0;font-optical-sizing:auto}
 .l{font:600 19px/1.3 PublicSans;letter-spacing:.06em;text-transform:uppercase;color:${C.teja};margin:16px 0 0}
-h1.largo{font-size:52px}
 .d{font:400 25px/1.36 Newsreader;color:${C.tinta2};margin:22px 0 0}
 .url{position:absolute;left:64px;bottom:52px;font:500 19px/1 PublicSans;color:${C.tinta2}}
 svg{position:absolute;left:0;top:0}
@@ -203,7 +202,7 @@ function tarjetaJovenes() {
 	</svg>`;
 
 	return pagina(`${svg}
-		<div class="texto"><p class="k">${escapar(NOMBRE)}</p><h1 class="largo">${escapar(titulo)}</h1></div>
+		<div class="texto"><p class="k">${escapar(NOMBRE)}</p><h1>${escapar(titulo)}</h1></div>
 		<div class="url">${escapar(direccion)}/jovenes</div>`);
 }
 

@@ -1,5 +1,5 @@
 ---
-titulo: ¿Chicos de derechas, chicas de izquierdas? No son ellas: son ellos
+titulo: ¿Chicos de derechas, chicas de izquierdas?
 entradilla: En el último año, los hombres de 18 a 24 años se sitúan de media en el {ideo_h_18_24_ult} de la escala ideológica del CIS, y las mujeres en el {ideo_m_18_24_ult}; el centro está en el 5,5. En 2021 los separaban {brecha_18_24_21} puntos; ahora, {brecha_18_24_ult}. La distancia la han abierto ellos.
 firma: Guillermo Astiaso
 ---
