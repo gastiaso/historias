@@ -35,11 +35,11 @@ En 2021, con la pandemia reciente, la distancia era todavía mayor: el {per_tota
 
 ## bloques-espana
 
-Pero esa subida no es de todos. El CIS pide a cada entrevistado que se sitúe en una escala del 1 (izquierda) al 10 (derecha). En 2021, quienes se colocan del 1 al 4 y quienes se colocan del 7 al 10 veían mal la economía del país: la consideraba buena el {esp_izq_21} de los primeros y el {esp_der_21} de los segundos.
+Pero esa subida no es igual en todos. El CIS pide a cada entrevistado que se sitúe en una escala del 1 (izquierda) al 10 (derecha). En 2021, quienes se colocan del 1 al 4 y quienes se colocan del 7 al 10 veían mal la economía del país: la consideraba buena el {esp_izq_21} de los primeros y el {esp_der_21} de los segundos.
 
 ## bloques-espana
 
-En el último año, la ve bien el {esp_izq_ult} de la izquierda y el {esp_der_ult} de la derecha. Son {dist_esp_ult} puntos de distancia, y ha crecido todos los años: {dist_esp_2021} en 2021, {dist_esp_2023} en 2023, {dist_esp_2025} en 2025.
+En el último año, la ve bien el {esp_izq_ult} de la izquierda y el {esp_der_ult} de la derecha: las dos cifras suben, pero la primera mucho más. Son {dist_esp_ult} puntos de distancia, y ha crecido todos los años: {dist_esp_2021} en 2021, {dist_esp_2023} en 2023, {dist_esp_2025} en 2025.
 
 El centro (5 y 6) se queda en el {esp_centro_ult}: mucho más cerca de la derecha que de la izquierda.
 
@@ -71,7 +71,7 @@ La distancia existe en todas las edades, pero es menor entre los jóvenes: {dist
 
 ## lecturas
 
-Estos datos no dicen quién acierta. Puede que la derecha no vea una mejora que existe, que la izquierda vea más de la que hay, o las dos cosas a la vez. De {primer_mes} a {ultimo_mes} hubo siempre el mismo presidente del Gobierno, así que tampoco se puede separar la ideología de la simpatía por quien gobierna.
+Estos datos no dicen quién acierta. Puede que la derecha no vea una mejora que existe, que la izquierda vea más de la que hay, o las dos cosas a la vez. O que parte de la gente haya cambiado de casilla en la escala, y no de opinión sobre la economía: los grupos no son los mismos al principio y al final, como se ve más abajo. De {primer_mes} a {ultimo_mes} hubo siempre el mismo presidente del Gobierno, así que tampoco se puede separar la ideología de la simpatía por quien gobierna.
 
 Las elecciones del 29 de noviembre pueden cambiar eso. Si llega otro Gobierno, los barómetros siguientes darán una pista: si la distancia se mantiene, se estrecha o se da la vuelta.
 
