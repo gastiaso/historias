@@ -98,7 +98,7 @@ No ocurrió a la vez. Los jóvenes se movieron hacia la derecha entre 2022 y 202
 
 **En 2021 no había distancia entre abuelos y nietos. Hoy los separa casi un punto: {nietos_abuelos_abs_ult:2}.**
 
-Las dos encuestas preelectorales dan lo mismo: {pre23_nietos_abuelos:2} en {pre23_campo} y {pre26_nietos_abuelos:2} en {pre26_campo}.
+Las dos encuestas preelectorales apuntan a lo mismo: {pre23_nietos_abuelos:2} en {pre23_campo} y {pre26_nietos_abuelos:2} en {pre26_campo}.
 
 ## generaciones
 
@@ -136,7 +136,7 @@ Entre los hombres jóvenes de derecha se declara católico el {cat_h_der_fin:0} 
 
 ## religion-ideologia
 
-Con el reparto ideológico de 2021 y 2022, los católicos habrían pasado del {cat_h_j_ini} al {cat_h_j_contrafactual}, y no al {cat_h_j_fin}. Eso explica en torno a la mitad de la subida.
+Con el reparto ideológico de 2021 y 2022, los católicos habrían pasado del {cat_h_j_ini} al {cat_h_j_contrafactual}, y no al {cat_h_j_fin}. La diferencia, en torno a la mitad de la subida, se debe al cambio de reparto.
 
 El resto está en el centro: entre los que se colocan en el 5 o el 6, los católicos pasan del {cat_h_centro_ini:0} al {cat_h_centro_fin:0}. Y los practicantes suben también entre ellas, que no han girado: no todo es ideología.
 
