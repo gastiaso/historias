@@ -1,7 +1,11 @@
 """Datos de la historia «Jóvenes» a partir de los microdatos armonizados de Barómetro a barómetro.
 
 Uso:
-    python datos/preparar_jovenes.py RUTA/barometros_armonizados_v2026-10.parquet
+    python datos/preparar_jovenes.py RUTA/barometros_armonizados_v2026-10.parquet RUTA/MD3411.zip RUTA/MD3584.zip
+
+Los dos ZIP son los microdatos de las encuestas preelectorales del CIS de las generales de 2023 (estudio 3411) y de
+2026 (estudio 3584), tal como los publica el CIS. Sirven de contraste: muestras mucho mayores, en un solo momento,
+que no entran en las series.
 
 Escribe en static/datos/jovenes/: serie.json, grupos.json, puntos.json y texto.json.
 Medida principal: autoubicación media en la escala ideológica (1, izquierda; 10, derecha), solo entre quienes se
@@ -15,7 +19,7 @@ de Kish) en los porcentajes; normal con el tamaño efectivo en las medias; suma 
 La nube es una muestra de entrevistas de 18 a 24 años elegida con probabilidad proporcional a esa ponderación,
 con semilla fija.
 Requiere pandas y pyarrow."""
-import argparse, json, math, os
+import argparse, hashlib, io, json, math, os, zipfile
 import numpy as np, pandas as pd
 
 
@@ -33,6 +37,14 @@ COHORTES = [('1986-1990', 1986, 1990), ('1991-1996', 1991, 1996), ('1997-2002', 
 PUNTOS_POR_MES = 120
 SEMILLA = 11
 MINIMO = 50
+# Encuestas preelectorales del CIS (fechas de campo y tamaño, de su ficha técnica). Su peso (PESO) ajusta por
+# estudios en 2026, pero no en 2023, cuando el CIS aún no lo hacía.
+PREELECTORALES = {
+    '3411': {'clave': 'pre23', 'nombre': 'Preelectoral de las elecciones generales de 2023', 'desde': '2023-06-08',
+             'hasta': '2023-06-27', 'entrevistas': 29201, 'edad': 'EDAD'},
+    '3584': {'clave': 'pre26', 'nombre': 'Preelectoral de las elecciones generales de 2026', 'desde': '2026-10-07',
+             'hasta': '2026-10-30', 'entrevistas': 45074, 'edad': 'EDADEXACTA'},
+}
 
 
 def cargar(cols):
@@ -416,10 +428,72 @@ def cifras(d, j, u, ult, a21, C):
     return S
 
 
+def leer_preelectoral(ruta_zip):
+    """Microdatos de un preelectoral del CIS (MDNNNN.zip, con un CSV comprimido dentro): sexo, edad, escala
+    ideológica y peso. Devuelve el estudio y sus datos, con las mismas columnas que los barómetros."""
+    huella = hashlib.sha256(open(ruta_zip, 'rb').read()).hexdigest()
+    with zipfile.ZipFile(ruta_zip) as z:
+        interior = [n for n in z.namelist() if n.lower().endswith('.zip') and 'csv' in n.lower()]
+        assert len(interior) == 1, (ruta_zip, z.namelist())
+        with zipfile.ZipFile(io.BytesIO(z.read(interior[0]))) as zc:
+            num = [n for n in zc.namelist() if n.lower().endswith('_num.csv')]
+            assert len(num) == 1, (ruta_zip, zc.namelist())
+            estudio = os.path.basename(num[0]).split('_')[0]
+            P = PREELECTORALES[estudio]
+            nombre = lambda c: c.split(':')[0].strip().strip('"')
+            quiero = {'SEXO', P['edad'], 'ESCIDEOL', 'PESO'}
+            d = pd.read_csv(io.BytesIO(zc.read(num[0])), sep=';', encoding='utf-8-sig', low_memory=False,
+                            usecols=lambda c: nombre(c) in quiero)
+    d.columns = [nombre(c) for c in d.columns]
+    assert len(d) == P['entrevistas'], (estudio, len(d))
+    d = pd.DataFrame({
+        'edad': d[P['edad']].astype(float),
+        'sx': d.SEXO.map({1: 'Hombre', 2: 'Mujer'}),
+        'ideologia': d.ESCIDEOL.where(d.ESCIDEOL.between(1, 10)).astype(float),
+        'peso': d.PESO.astype(str).str.strip().str.replace(',', '.').astype(float),
+    })
+    assert d.sx.notna().all() and d.peso.gt(0).all(), estudio
+    return estudio, huella, d
+
+
+def preelectorales(rutas, C):
+    """La distancia entre hombres y mujeres en los dos preelectorales, con su margen. Cifras pre23_… y pre26_…"""
+    out = []
+    medias = {}
+    for ruta in rutas:
+        estudio, huella, d = leer_preelectoral(ruta)
+        P = PREELECTORALES[estudio]
+        k = P['clave']
+        campo = mes_largo(P['hasta'][:7])
+        C.texto(f'{k}_entrevistas', miles(len(d)), f'Entrevistas de la encuesta {P["nombre"].lower()} (CIS, estudio {estudio})', len(d))
+        C.texto(f'{k}_campo', campo, f'Mes de las entrevistas de la encuesta {P["nombre"].lower()}')
+        fila = {'estudio': estudio, 'nombre': P['nombre'], 'desde': P['desde'], 'hasta': P['hasta'], 'entrevistas': len(d),
+                'semestre': P['hasta'][:4] + ('-S1' if int(P['hasta'][5:7]) <= 6 else '-S2'), 'sha256': huella}
+        for g, (a, b) in {'18_24': (18, 24), '25_34': (25, 34), '65_mas': (65, 200)}.items():
+            x = d[d.edad.between(a, b)]
+            M = {s: media(x[x.sx == sx], 'ideologia', 'peso') for sx, s, nom in SX}
+            v, mg = dif(M['h'], M['m'])
+            cuando = f'{P["nombre"].lower()} ({campo})'
+            C.puntos(f'{k}_brecha_{g}', v, f'Brecha hombres − mujeres en la media, {g.replace("_mas", " y más").replace("_", "-")}, {cuando}', 2, pm=mg)
+            if g == '18_24':
+                for sx, s, nom in SX:
+                    assert M[s]['n'] >= MINIMO
+                    C.media(f'{k}_{s}_18_24', M[s], f'Autoubicación media (1-10), {nom} de 18-24, {cuando}')
+                C.texto(f'{k}_jovenes', miles(len(x)), f'Entrevistas a personas de 18 a 24 años, {cuando}', len(x))
+                fila.update({'h': dato_media(M['h']), 'm': dato_media(M['m']), 'brecha': {'v': round(v, 3), 'pm': round(mg, 3)}})
+                medias[k] = (v, mg)
+        out.append(fila)
+    v = medias['pre26'][0] - medias['pre23'][0]
+    C.puntos('pre_salto', v, 'Brecha de 18-24 en el preelectoral de 2026 menos la del de 2023', 2, signo=True,
+             pm=math.hypot(medias['pre26'][1], medias['pre23'][1]))
+    return sorted(out, key=lambda f: f['hasta'])
+
+
 def main():
     global RUTA
     ap = argparse.ArgumentParser()
     ap.add_argument('parquet')
+    ap.add_argument('preelectorales', nargs=2, metavar='MDNNNN.zip', help='microdatos de los preelectorales 3411 y 3584')
     ap.add_argument('--salida', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'static', 'datos', 'jovenes'))
     a_ = ap.parse_args()
     RUTA = a_.parquet
@@ -436,6 +510,7 @@ def main():
     j = d[d.eg == '18-24']
     C = Cifras()
     S = cifras(d, j, u, ult, a21, C)
+    pre = preelectorales(a_.preelectorales, C)
 
     def comprobar(r, que):
         assert r['n'] >= MINIMO, f'{que}: {r["n"]} entrevistas'
@@ -470,6 +545,8 @@ def main():
         # El CIS cambia el enunciado (octubre de 2023) y la definición de estudios con que pondera (enero de 2024):
         # la marca va entre estos dos semestres.
         'metodo': {'antes': '2023-S2', 'despues': '2024-S1'},
+        # Contraste: los dos preelectorales del CIS, con su semestre para situarlos junto a la serie.
+        'preelectorales': pre,
         'a2021': {**momento(a21j), 'h65': h65(a21)},
         'ultimo': {'desde': u[0], 'hasta': u[-1], **momento(ulj), 'h65': h65(ult)},
         'edicion': {'version': EDICION, 'estudios': int(d.mes.nunique()), 'entrevistas': int(len(j)), 'desde': d.mes.min(), 'hasta': d.mes.max()},

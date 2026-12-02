@@ -33,7 +33,9 @@ En 2021, ellos se situaban de media en el {ideo_h_18_24_21} y ellas en el {ideo_
 
 La distancia se abrió en 2022. En 2021 era de {brecha_18_24_21} puntos; en el segundo semestre de 2022, de {brecha_sem_2022s2}. Y ahí se quedó: entre {meseta_min} y {meseta_max} en los {meseta_semestres} semestres que van hasta finales de 2025.
 
-En 2026 es mayor que en esos tres años y medio: {brecha_18_24_a2026} puntos con los barómetros de enero a octubre, frente a {brecha_previos}. En el último año completo, de {ult_desde} a {ult_hasta}, es de {brecha_18_24_ult}, con un margen de ±{brecha_mg_18_24_ult}.
+En el último año, de {ult_desde} a {ult_hasta}, es de {brecha_18_24_ult}, con un margen de ±{brecha_mg_18_24_ult}. Los barómetros de 2026 la dan algo mayor que en los tres años y medio anteriores, pero dos encuestas mucho más grandes no lo confirman. En las preelectorales del CIS (los rombos), la distancia era de {pre23_brecha_18_24} en {pre23_campo}, con {pre23_entrevistas} entrevistas, y es de {pre26_brecha_18_24} en {pre26_campo}, con {pre26_entrevistas}: la diferencia ({pre_salto}) es menor que su margen de error.
+
+Lo que sí confirman es el tamaño: desde hace más de tres años, ellos y ellas están a un punto de distancia, más o menos.
 
 ## serie
 
@@ -53,7 +55,7 @@ Entre ellas, la izquierda pasa del {izq_m_18_24_21:0} al {izq_m_18_24_ult:0}. Ta
 
 ## edades
 
-No es solo cosa de los más jóvenes. De 25 a 34 años la distancia pasa de {brecha_25_34_21} a {brecha_25_34_ult} puntos. A partir de los 45 es pequeña, y entre los mayores de 65 va al revés: son ellas las que se sitúan algo más a la derecha, {brecha_65_mas_ult} puntos.
+No es solo cosa de los más jóvenes. De 25 a 34 años la distancia pasa de {brecha_25_34_21} a {brecha_25_34_ult} puntos. A partir de los 45 es pequeña. Entre los mayores de 65 no hay una distancia clara: en los barómetros, ellas se sitúan algo más a la derecha; en la gran encuesta preelectoral de {pre26_campo}, no.
 
 ## abuelos
 
@@ -87,7 +89,7 @@ El resto de la subida está en el centro: entre los que se colocan en el 5 o el 
 
 ## letra-pequena
 
-Tres avisos. Cada semestre reúne entre {n_semestre_min} y {n_semestre_max} entrevistas por sexo, y el último solo tiene {semestre_fin_barometros} barómetros: los márgenes son anchos, sobre todo al final.
+No obstante, hay que tomar los datos con algo de cautela. Cada semestre reúne entre {n_semestre_min} y {n_semestre_max} entrevistas por sexo, y el último solo tiene {semestre_fin_barometros} barómetros: los márgenes son anchos, sobre todo al final.
 
 Cada vez es más difícil encontrar mujeres jóvenes para la encuesta: en 2021 eran el {mujeres_muestra_2021:0} de los entrevistados de 18 a 24 años y en 2026 el {mujeres_muestra_2026:0}. El CIS lo compensa dando más peso a cada una, y eso hace sus cifras menos estables.
 
@@ -110,6 +112,7 @@ hombres_jovenes: Hombres de 18 a 24
 hombres_mayores: Hombres de 65 y más
 distancia: Distancia entre los dos
 punto_medio: Centro de la escala (5,5)
+preelectoral: Preelectorales del CIS ({pre23_campo} y {pre26_campo})
 mas_derecha: Más a la derecha
 mas_izquierda: Más a la izquierda
 izquierda: Izquierda (1-4)

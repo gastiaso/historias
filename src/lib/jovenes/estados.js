@@ -28,6 +28,7 @@ export const ROTULOS = {
 	hombres_mayores: 'Línea de los hombres de 65 y más en el paso «abuelos»',
 	distancia: 'Leyenda de la distancia (en teja)',
 	punto_medio: 'Leyenda de la línea del punto medio de la escala (5,5)',
+	preelectoral: 'Leyenda de los rombos: las encuestas preelectorales del CIS, de contraste',
 	mas_derecha: 'Eje vertical de las medias: hacia arriba',
 	mas_izquierda: 'Eje vertical de las medias: hacia abajo',
 	izquierda: 'Nombre del bloque de izquierda (1-4)',

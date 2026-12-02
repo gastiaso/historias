@@ -41,7 +41,8 @@ El CIS pregunta cada mes por la situación económica personal y por la de Espa�
 El CIS pide a cada entrevistado que se sitúe en una escala del 1 (izquierda) al 10 (derecha). En el último año, los hombres de 18 a 24 años se sitúan de media en el 5,4 y las mujeres en el 4,2. En 2021 los separaban 0,5 puntos; ahora, 1,1. La historia sigue esa distancia por semestres y cuenta quién se ha movido:
 
 - **Ellos.** De 2021 al último año, la media de ellos sube 0,6 puntos (±0,2); la de ellas no cambia más allá del margen (−0,1 ±0,2). La derecha (del 7 al 10) pasa del 21 % al 34 % de ellos, tantos como la izquierda.
-- **No es solo cosa de los más jóvenes.** De 25 a 34 años, la distancia pasa de 0,3 a 0,8 puntos. Entre los mayores de 65 va al revés.
+- **No es solo cosa de los más jóvenes.** De 25 a 34 años, la distancia pasa de 0,3 a 0,8 puntos. Entre los mayores de 65 no hay una distancia clara.
+- **Dos encuestas mucho mayores lo confirman.** En las preelectorales del CIS (29.201 entrevistas en junio de 2023 y 45.074 en octubre de 2026), la distancia entre los de 18 a 24 años es de 1,0 y de 1,2. Confirman el tamaño, no que haya crecido entre las dos fechas: la diferencia es menor que su margen de error.
 - **Abuelos y nietos.** En 2021, los hombres de 18 a 24 años y los de 65 y más estaban en el mismo punto (4,8). Hoy, en el 5,4 y el 4,4.
 - **Religión.** De 18 a 24 años, quienes se declaran católicos suben del 34,6 % al 39,2 %, a contracorriente de los mayores de 35. Toda la subida es de ellos (del 32,1 % al 42,4 %), y algo menos de la mitad se explica porque hay más jóvenes de derecha.
 
@@ -67,7 +68,7 @@ De la historia de los jóvenes, en `datos/jovenes/`:
 
 | Fichero | Contenido |
 |---|---|
-| [`serie.json`](https://gastiaso.github.io/historias/datos/jovenes/serie.json) | Autoubicación media de hombres y mujeres de 18 a 24 años por semestres, con margen y entrevistas, la distancia entre los dos y la media de los hombres de 65 y más |
+| [`serie.json`](https://gastiaso.github.io/historias/datos/jovenes/serie.json) | Autoubicación media de hombres y mujeres de 18 a 24 años por semestres, con margen y entrevistas, la distancia entre los dos y la media de los hombres de 65 y más. Aparte, las mismas medias en las dos encuestas preelectorales, con la huella de sus microdatos |
 | [`grupos.json`](https://gastiaso.github.io/historias/datos/jovenes/grupos.json) | Izquierda, centro y derecha por sexo; la distancia entre sexos por edad y por año de nacimiento; católicos por edad y por sexo, y dentro de cada bloque ideológico |
 | [`puntos.json`](https://gastiaso.github.io/historias/datos/jovenes/puntos.json) | La muestra de la nube: 120 entrevistas de 18 a 24 años por barómetro, elegidas en proporción a la ponderación (muestreo sistemático), con semilla fija |
 | [`texto.json`](https://gastiaso.github.io/historias/datos/jovenes/texto.json) | Todas las cifras que cita el texto, con su margen, sus entrevistas y qué es cada una |
@@ -132,13 +133,13 @@ Desde la raíz del repositorio:
 python datos/preparar_vivienda.py RUTA/barometros_armonizados_v2026-10.parquet
 Rscript datos/preparar_monografico.R RUTA/3532-multi_A.xlsx RUTA/3532-multi01_A.xlsx
 python datos/preparar_economia.py RUTA/barometros_armonizados_v2026-10.parquet
-python datos/preparar_jovenes.py RUTA/barometros_armonizados_v2026-10.parquet
+python datos/preparar_jovenes.py RUTA/barometros_armonizados_v2026-10.parquet RUTA/MD3411.zip RUTA/MD3584.zip
 ```
 
 - El primero usa pandas y pyarrow, y lee el parquet de la [versión `v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10) de *Barómetro a barómetro*. Escribe `serie.json`, `grupos.json` y `puntos.json` en `static/datos/vivienda/`.
 - El segundo usa readxl y jsonlite, y lee las tabulaciones del avance de resultados del estudio 3532 en la [web del CIS](https://www.cis.es/es/w/avance-de-resultados-del-estudio-3532-bar%C3%B3metro-de-vivienda-2026-). El segundo Excel, el de las grandes ciudades, es opcional. Escribe `monografico.json`.
 - El tercero usa pandas y pyarrow, y lee el mismo parquet. Escribe `serie.json`, `grupos.json`, `puntos.json` y `texto.json` en `static/datos/economia/`.
-- El cuarto, igual, en `static/datos/jovenes/`. Falla si la nube se aleja de las cifras del texto (más de una décima en la media de cada sexo).
+- El cuarto, igual, en `static/datos/jovenes/`. Lee además los microdatos de las encuestas preelectorales del CIS de 2023 y 2026 (estudios 3411 y 3584, los ZIP tal como los publica el CIS), que sirven de contraste. Falla si la nube se aleja de las cifras del texto (más de una décima en la media de cada sexo).
 
 ## Compartir
 
@@ -172,6 +173,7 @@ El workflow [`publicar.yml`](.github/workflows/publicar.yml) hace lo mismo en Gi
 - **Pocas entrevistas de jóvenes.** Hay unas 260 entrevistas de 18 a 24 años por barómetro, así que la historia de los jóvenes las agrupa por semestres (de 374 a 950 por sexo). El último semestre de la serie solo tiene tres barómetros y va con trazo discontinuo; las cifras del texto usan el último año.
 - **Cada vez es más difícil entrevistar a mujeres jóvenes.** Eran el 49 % de los entrevistados de 18 a 24 años en 2021 y el 40 % en 2026. La ponderación lo compensa dándoles más peso, y eso hace sus cifras menos estables.
 - **Cambios de método en la escala ideológica.** El CIS cambió el enunciado de la pregunta en octubre de 2023 y la definición de estudios con que pondera en enero de 2024. La línea no se corta, pero lleva una marca. El desplazamiento de 2024 aparece también sin ponderar y casi no afecta a la distancia entre ellos y ellas.
+- **Los preelectorales son otra encuesta.** Se hacen en precampaña, con una muestra repartida por provincias y su propia ponderación, que en 2023 aún no ajustaba por estudios. Por eso van como contraste, en rombos, y no dentro de la serie.
 - **Generación y edad no se separan del todo.** Que la distancia sea mayor cuanto más joven es la generación puede deberse al año de nacimiento o a la edad. Dentro de cada generación también crece, y por eso la historia dice que los datos «apuntan» a las dos cosas.
 - **Nada de causas.** Las historias describen quién cita la vivienda y cuándo, o dónde se sitúa cada grupo. No explican por qué.
 
@@ -181,7 +183,7 @@ Las conclusiones son provisionales y se revisan a medida que hay más datos.
 
 > Astiaso Llamazares, G. (2026). *Cómo la vivienda se convirtió en el primer problema de España*. Contando datos. https://gastiaso.github.io/historias/vivienda/. CC BY 4.0. Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales (edición `v2026-10` de *Barómetro a barómetro*) y *Barómetro de Vivienda 2026* (estudio 3532, avance de resultados).
 
-> Astiaso Llamazares, G. (2026). *¿Chicos de derechas, chicas de izquierdas?* Contando datos. https://gastiaso.github.io/historias/jovenes/. CC BY 4.0. Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales (edición `v2026-10` de *Barómetro a barómetro*).
+> Astiaso Llamazares, G. (2026). *¿Chicos de derechas, chicas de izquierdas?* Contando datos. https://gastiaso.github.io/historias/jovenes/. CC BY 4.0. Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales (edición `v2026-10` de *Barómetro a barómetro*) y encuestas preelectorales de las elecciones generales de 2023 y 2026 (estudios 3411 y 3584).
 
 > Astiaso Llamazares, G. (2026). *Dos países mirando la misma economía*. Contando datos. https://gastiaso.github.io/historias/economia/. CC BY 4.0. Origen de los datos: Centro de Investigaciones Sociológicas (CIS), barómetros mensuales (edición `v2026-10` de *Barómetro a barómetro*).
 
@@ -189,7 +191,7 @@ Añade la fecha de consulta.
 
 ## Fuente y condiciones
 
-**Origen de los datos: Centro de Investigaciones Sociológicas (CIS)**, barómetros mensuales y *Barómetro de Vivienda 2026* (estudio 3532). Elaboración propia.
+**Origen de los datos: Centro de Investigaciones Sociológicas (CIS)**, barómetros mensuales, *Barómetro de Vivienda 2026* (estudio 3532) y encuestas preelectorales de las elecciones generales de 2023 y 2026 (estudios 3411 y 3584). Elaboración propia.
 
 Los datos se reutilizan según las [condiciones generales del CIS](https://www.cis.es/es/aviso-legal): citar la fuente, mencionar la fecha de actualización y no desvirtuar el sentido de la información. Este proyecto no está patrocinado por el CIS ni cuenta con su respaldo.
 

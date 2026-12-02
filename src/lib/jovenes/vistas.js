@@ -4,7 +4,7 @@
 // Hombres y mujeres no llevan color propio: se distinguen por la forma de la marca (punto lleno, ellos; anillo,
 // ellas) y por su rótulo. La distancia entre los dos va en teja. Lo que no es ideología (la religión) va en azul.
 
-import { decimal, entero, porcentaje } from '$lib/formato.js';
+import { decimal, entero, mes, porcentaje } from '$lib/formato.js';
 
 export const CAPA = {
 	nube: 'nube',
@@ -29,6 +29,12 @@ const ESCALA = { dominio: [3.5, 6], ticks: [4, 5, 6], formato: (v) => decimal(v,
 const conMargen = (v, lo, hi) => `${decimal(v, 2)} (${decimal(lo, 2)}–${decimal(hi, 2)})`;
 const pctMargen = (d) => `${porcentaje(d.v)} (${decimal(d.lo)}–${porcentaje(d.hi)})`;
 const semestre = (s) => `${s.endsWith('S1') ? 'Primer' : 'Segundo'} semestre de ${s.slice(0, 4)}`;
+/** Fechas de campo de una encuesta: «Del 7 al 30 de octubre de 2026». */
+function campo(p) {
+	const [d0, d1] = [Number(p.desde.slice(8)), Number(p.hasta.slice(8))];
+	if (p.desde.slice(0, 7) === p.hasta.slice(0, 7)) return `Del ${d0} al ${d1} de ${mes(p.hasta.slice(0, 7))}`;
+	return `Del ${d0} de ${mes(p.desde.slice(0, 7))} al ${d1} de ${mes(p.hasta.slice(0, 7))}`;
+}
 const columna = (d) => ({ v: d.map((x) => x.v), lo: d.map((x) => x.lo), hi: d.map((x) => x.hi), n: d.map((x) => x.n) });
 
 /** Etiquetas del eje de los semestres: el año, centrado entre sus dos semestres. */
@@ -60,6 +66,20 @@ function semestral(abuelos, s, r) {
 		? { id: 'h65', ...s.mayores_h, forma: 'cuadro', clase: 'tinta', banda: true, nombre: r.hombres_mayores, final: final(s.ultimo.h65) }
 		: { id: 'm', ...J.m, forma: 'anillo', clase: 'tinta', banda: true, nombre: r.mujeres, final: final(s.ultimo.m) };
 	const i0 = s.semestres.indexOf(s.metodo.antes);
+	// Contraste (solo con hombres y mujeres de 18 a 24): los dos preelectorales del CIS, en rombos, junto al
+	// semestre en el que se hicieron. No forman parte de la línea.
+	const extras = abuelos
+		? []
+		: s.preelectorales.map((p) => {
+				const g = [
+					`${p.nombre} (CIS, estudio ${p.estudio}), con su propia ponderación`,
+					`${campo(p)} · ${entero(p.entrevistas)} entrevistas`,
+					`${r.hombres}: ${conMargen(p.h.v, p.h.lo, p.h.hi)} · ${entero(p.h.n)} entrevistas`,
+					`${r.mujeres}: ${conMargen(p.m.v, p.m.lo, p.m.hi)} · ${entero(p.m.n)} entrevistas`,
+					`${r.distancia}: ${decimal(p.brecha.v, 2)} ±${decimal(p.brecha.pm, 2)}`
+				].join('\n');
+				return { pos: s.semestres.indexOf(p.semestre) + 0.26, marcas: [{ v: p.h.v, lleno: true, g }, { v: p.m.v, lleno: false, g }] };
+			});
 	return {
 		id: abuelos ? 'abuelos' : 'serie',
 		x: s.semestres,
@@ -67,8 +87,13 @@ function semestral(abuelos, s, r) {
 		...ESCALA,
 		ejes: { arriba: r.mas_derecha, abajo: r.mas_izquierda },
 		lineas: [A, B],
+		extras,
 		distancia: ['h', abuelos ? 'h65' : 'm'],
-		leyenda: [{ forma: 'distancia', t: r.distancia }, { forma: 'referencia', t: r.punto_medio }],
+		leyenda: [
+			{ forma: 'distancia', t: r.distancia },
+			{ forma: 'referencia', t: r.punto_medio },
+			...(extras.length ? [{ forma: 'preelectoral', t: r.preelectoral }] : [])
+		],
 		discontinuoDesde: corto ? N - 2 : null,
 		metodo: i0 >= 0 ? { entre: i0 } : null,
 		notas: [

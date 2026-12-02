@@ -13,13 +13,14 @@
 	const car = $derived(fs * 0.56);
 	const N = $derived(vista.x.length);
 	const R = $derived(fs * 0.36);
+	const Rr = $derived(fs * 0.4); // medio lado de los rombos
 	const lh = $derived(fs + 3);
 
 	// Nombre y valor al final de cada línea (el nombre, partido en líneas cortas).
 	const textosFinales = $derived(
 		vista.lineas.map((l) => ({ id: l.id, clase: l.clase, v: l.final.v, filas: [...partir(l.nombre, 12), l.final.t] }))
 	);
-	const hueco = $derived(Math.max(...textosFinales.flatMap((f) => f.filas.map((s) => s.length))) * car + 12);
+	const hueco = $derived(Math.max(...textosFinales.flatMap((f) => f.filas.map((s) => s.length))) * car + 18);
 
 	// La leyenda, en tantas líneas como haga falta.
 	const leyenda = $derived.by(() => {
@@ -121,6 +122,8 @@
 				<g transform="translate({zona.left + l.x}, {zona.top + l.y})">
 					{#if l.forma === 'distancia'}
 						<rect class="relleno" x="0" y={-fs * 0.45} width="18" height={fs * 0.9} />
+					{:else if l.forma === 'preelectoral'}
+						<rect class="rombo" x={9 - Rr} y={-Rr} width={Rr * 2} height={Rr * 2} transform="rotate(45 9 0)" />
 					{:else}
 						<line class="referencia" x1="0" x2="18" y1="0" y2="0" />
 					{/if}
@@ -188,7 +191,7 @@
 				{#each finales as f (f.id)}
 					{#each f.filas as t, k}
 						<text class="r" class:fuerte={k < f.filas.length - 1} class:valor={k === f.filas.length - 1}
-							x={e.r + 8} y={f.y + k * lh + fs * 0.35} font-size={fs}>{t}</text>
+							x={e.r + 14} y={f.y + k * lh + fs * 0.35} font-size={fs}>{t}</text>
 					{/each}
 				{/each}
 			</g>
@@ -197,6 +200,18 @@
 			{#each columnas as col, i}
 				<rect class="columna" x={col.a} y={e.t - 6} width={Math.max(0, col.b - col.a)} height={Math.max(0, e.b - e.t + 6)} data-globo={vista.globo(i)} />
 			{/each}
+
+			<!-- Contraste: otras encuestas, en rombos (lleno, ellos; hueco, ellas), con su distancia en teja -->
+			<g class="cambia" class:oculta={revelado < 0.98}>
+				{#each vista.extras ?? [] as x}
+					{@const ys = x.marcas.map((m) => e.y(m.v))}
+					<line class="union-extra" x1={e.x(x.pos)} x2={e.x(x.pos)} y1={Math.min(...ys)} y2={Math.max(...ys)} />
+					{#each x.marcas as m}
+						<rect class="rombo" class:hueco={!m.lleno} x={e.x(x.pos) - Rr} y={e.y(m.v) - Rr} width={Rr * 2} height={Rr * 2}
+							transform="rotate(45 {e.x(x.pos)} {e.y(m.v)})" data-globo={m.g} />
+					{/each}
+				{/each}
+			</g>
 
 			<!-- Notas al pie -->
 			<g class="cambia" class:oculta={revelado < 0.98}>
@@ -270,6 +285,24 @@
 		fill: var(--papel);
 		stroke: var(--tinta);
 		stroke-width: 1.4;
+	}
+
+	.rombo {
+		fill: var(--tinta);
+		stroke: var(--papel);
+		stroke-width: 1;
+	}
+
+	.rombo.hueco {
+		fill: var(--papel);
+		stroke: var(--tinta);
+		stroke-width: 1.6;
+	}
+
+	.union-extra {
+		stroke: var(--teja);
+		stroke-width: 3;
+		stroke-linecap: round;
 	}
 
 	.relleno {
