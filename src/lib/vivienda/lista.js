@@ -5,8 +5,11 @@ export function escribirLista(cifras) {
 	return Object.entries(cifras).map(([nombre, c]) => ({
 		nombre,
 		tipo: c.tipo,
+		clase: c.clase ?? '',
 		valor: c.tipo === null ? c.texto : porcentaje(c.v),
-		margen: c.tipo !== null && c.lo != null && c.hi != null ? `${decimal(c.lo)}–${porcentaje(c.hi)}` : '',
+		margen: c.tipo !== null && c.lo != null && c.hi != null
+			? `${decimal(c.lo)}–${porcentaje(c.hi)}`
+			: (c.margen ?? '').replace(/^Margen de error al 95 %: /, ''),
 		nota: c.nota
 	}));
 }

@@ -49,10 +49,13 @@ jobs:
                    build/datos/vivienda/puntos.json build/datos/vivienda/monografico.json \
                    build/economia/index.html build/datos/economia/serie.json build/datos/economia/grupos.json \
                    build/datos/economia/puntos.json build/datos/economia/texto.json \
-                   build/compartir/sitio.png build/compartir/vivienda.png build/compartir/economia.png; do
+                   build/jovenes/index.html build/datos/jovenes/serie.json build/datos/jovenes/grupos.json \
+                   build/datos/jovenes/puntos.json build/datos/jovenes/texto.json \
+                   build/compartir/sitio.png build/compartir/vivienda.png build/compartir/economia.png \
+                   build/compartir/jovenes.png; do
             test -s "$f" || { echo "Falta $f"; exit 1; }
           done
-          if grep -q "Cifras disponibles para el guion" build/vivienda/index.html build/economia/index.html; then
+          if grep -q "Cifras disponibles para el guion" build/vivienda/index.html build/economia/index.html build/jovenes/index.html; then
             echo "La ayuda para escribir el guion no debe publicarse"; exit 1
           fi
 

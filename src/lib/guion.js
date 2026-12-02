@@ -50,8 +50,11 @@ function parecidos(nombre, lista) {
  */
 function prepararCifra(c, mod, marca) {
 	if (c.tipo === null) {
-		if (mod) throw new Error(`${marca}: «:${mod}» solo vale para porcentajes.`);
-		return { texto: c.texto, margen: '', clase: 'cifra' };
+		// Las cifras ya escritas pueden traer su margen (el globo) y una versión con dos decimales («:2»).
+		const otra = { texto: c.texto, margen: c.margen ?? '', clase: c.clase ?? 'cifra' };
+		if (mod === '2' && c.dos) return { ...otra, texto: c.dos };
+		if (mod) throw new Error(`${marca}: «:${mod}» ${c.dos ? 'no existe; se puede usar «:2» (dos decimales).' : 'solo vale para porcentajes.'}`);
+		return otra;
 	}
 	const margen = c.lo != null && c.hi != null ? `${decimal(c.lo)}–${porcentaje(c.hi)}` : '';
 	let texto;
