@@ -60,7 +60,7 @@ En 2024 se desplazan los dos hacia la derecha, casi lo mismo, y la distancia no 
 
 ## serie
 
-Pero no lo explican todo. Sin ponderar, de 2023 a 2024 los hombres se mueven {desp24_sp_h_18_24:2} de 18 a 24 años, {desp24_sp_h_25_34:2} de 25 a 34, {desp24_sp_h_35_44:2} de 35 a 44 y casi nada a partir de los 45.
+¿Lo explican del todo? Sin ponderar, de 2023 a 2024 los hombres se mueven {desp24_sp_h_18_24:2} de 18 a 24 años, {desp24_sp_h_25_34:2} de 25 a 34, {desp24_sp_h_35_44:2} de 35 a 44 y casi nada a partir de los 45.
 
 Un enunciado nuevo puede pesar más en quien tiene la ideología menos asentada; un cambio real entre los jóvenes daría el mismo dibujo. Con estos datos no se distingue.
 
@@ -104,7 +104,7 @@ Las dos encuestas preelectorales apuntan a lo mismo: {pre23_nietos_abuelos:2} en
 
 ¿Han cambiado los jóvenes o han llegado otros jóvenes? Los datos apuntan a las dos cosas, sin poder separarlas del todo.
 
-Han llegado otros. Los nacidos entre 1997 y 2002 tenían de 19 a 24 años en 2021 y estaban a {brecha_coh_1997_2002_21} puntos. Los nacidos desde 2003 tienen ahora de 18 a 23 y están a {brecha_coh_2003_2008_ult}.
+Puede que hayan llegado otros. Los nacidos entre 1997 y 2002 tenían de 19 a 24 años en 2021 y estaban a {brecha_coh_1997_2002_21} puntos. Los nacidos desde 2003 tienen ahora de 18 a 23 y están a {brecha_coh_2003_2008_ult}.
 
 ## generaciones
 
