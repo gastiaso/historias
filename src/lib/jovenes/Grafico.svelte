@@ -34,7 +34,7 @@
 		if (capa === 'filas') ultimoFilas = estado;
 	});
 	const lineas = $derived(vistaLineas(capa === 'lineas' ? estado : ultimoLineas, serie, grupos, rotulos));
-	const filas = $derived(vistaFilas(capa === 'filas' ? estado : ultimoFilas, grupos, rotulos));
+	const filas = $derived(vistaFilas(capa === 'filas' ? estado : ultimoFilas, grupos, rotulos, serie.pais.ultimo.v));
 
 	// La serie se dibuja con el scroll solo la primera vez que aparece, y sin animación si así se ha pedido.
 	const revelado = $derived(

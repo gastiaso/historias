@@ -233,6 +233,12 @@ def cifras(d, j, u, ult, a21, C):
         C.puntos(f'nietos_abuelos_mg_{per}', mg, f'Margen (±) de esa diferencia, {cuando}', 2)
         sp = dif(media(df[(df.eg == '18-24') & (df.sx == 'Hombre')], 'ideologia', 'uno'), media(df[(df.eg == '18-24') & (df.sx == 'Mujer')], 'ideologia', 'uno'))
         C.puntos(f'brecha_sp_18_24_{per}', sp[0], f'Brecha hombres − mujeres SIN PONDERAR, 18-24, {cuando}', 2, pm=sp[1])
+        # la referencia: la media de todos los entrevistados, y a cuánto quedan de ella los jóvenes
+        todos = media(df, 'ideologia', W)
+        C.media(f'ideo_todos_{per}', todos, f'Autoubicación media (1-10) de todos los entrevistados, {cuando}')
+        mj = media(df[(df.eg == '18-24') & (df.sx == 'Mujer')], 'ideologia', W)
+        v, mg = dif(hj, todos); C.puntos(f'dist_pais_h_{per}', v, f'Hombres de 18-24 menos la media de todos los entrevistados, {cuando}', 2, signo=True, pm=mg)
+        v, mg = dif(mj, todos); C.puntos(f'dist_pais_m_{per}', v, f'Mujeres de 18-24 menos la media de todos los entrevistados, {cuando}', 2, signo=True, pm=mg)
     # semestres: serie y extremos
     filas = []
     for g in EG:
@@ -411,6 +417,15 @@ def cifras(d, j, u, ult, a21, C):
         for per, df in [('21', g0[g0.anio == '2021']), ('ult', g0[g0.mes.isin(u)])]:
             v_, mg_ = dif(media(df[df.sx == 'Hombre'], 'ideologia', W), media(df[df.sx == 'Mujer'], 'ideologia', W))
             C.puntos(f'brecha_coh_{k}_{per}', v_, f'Brecha hombres − mujeres entre los nacidos en {nombre}, {"en 2021" if per == "21" else "último año"}', 2, pm=mg_); C.puntos(f'brecha_coh_mg_{k}_{per}', mg_, 'Margen (±) de esa brecha', 2)
+        # cuánto se abre dentro de cada generación (la más joven solo tenía 18 años en 2021: no se compara)
+        if nombre != COHORTES[-1][0]:
+            a_, b_ = C.c[f'brecha_coh_{k}_21'], C.c[f'brecha_coh_{k}_ult']
+            C.puntos(f'salto_coh_{k}', b_['v'] - a_['v'], f'Brecha del último año menos brecha de 2021 entre los nacidos en {nombre}', 2, signo=True, pm=math.hypot(a_['pm'], b_['pm']))
+            C.puntos(f'salto_coh_mg_{k}', math.hypot(a_['pm'], b_['pm']), 'Margen (±) de esa diferencia', 2)
+    # misma edad, distinta generación: los nacidos en 1997-2002 en 2021 (19-24 años) y los nacidos desde 2003 ahora (18-23)
+    a_, b_ = C.c['brecha_coh_1997_2002_21'], C.c['brecha_coh_2003_2008_ult']
+    C.puntos('salto_misma_edad', b_['v'] - a_['v'], 'Brecha de los nacidos desde 2003 en el último año (18-23 años) menos la de los nacidos en 1997-2002 en 2021 (19-24 años)', 2, signo=True, pm=math.hypot(a_['pm'], b_['pm']))
+    C.puntos('salto_misma_edad_mg', math.hypot(a_['pm'], b_['pm']), 'Margen (±) de esa diferencia', 2)
     # católicos: diferencia entre ellos y ellas, y la descomposición sin ponderar
     for per in ['21', 'ult']:
         C.puntos(f'cat_dif_hm_{per}', C.c[f'cat_h_18_24_{per}']['v'] - C.c[f'cat_m_18_24_{per}']['v'], f'Católicos de 18-24: hombres menos mujeres, {"2021" if per == "21" else "último año"} (puntos)', 1, signo=True)
@@ -418,6 +433,10 @@ def cifras(d, j, u, ult, a21, C):
     cf_sp = sum(pct(ih, ih.bl == b_, 'uno')['v'] / 100 * (pct(fh[fh.bl == b_], fh[fh.bl == b_].cat, 'uno')['v'] or 0) for b_ in BL + ['sin'])
     C.pct('cat_h_j_ini_sp', pct(ih, ih.cat, 'uno'), 'Católicos, hombres de 18-24, 2021-2022, sin ponderar'); C.pct('cat_h_j_fin_sp', pct(fh, fh.cat, 'uno'), 'Católicos, hombres de 18-24, 2025-2026, sin ponderar')
     C.texto('cat_h_j_contrafactual_sp', es(cf_sp) + ' %', 'El contrafactual de reparto ideológico, sin ponderar', cf_sp)
+    # la misma cuenta al revés (tasas de 2021-22 con el reparto de 2025-26): cuánto depende del orden
+    cf_inv = sum(pct(fh, fh.bl == b_, W)['v'] / 100 * (pct(ih[ih.bl == b_], ih[ih.bl == b_].cat, W)['v'] or 0) for b_ in BL + ['sin'])
+    C.texto('cat_h_j_contrafactual_inv', es(cf_inv) + ' %', 'Católicos entre hombres de 18-24 en 2021-2022 si el reparto ideológico fuese el de 2025-2026', cf_inv)
+    C.puntos('cat_h_j_subida_composicion_inv', cf_inv - pct(ih, ih.cat, W)['v'], 'Parte de la subida que se debe al reparto ideológico, con la cuenta al revés (puntos)', 1, signo=True)
     C.pct('cat_h_centro_ini_sp', pct(ih[ih.bl == 'centro'], ih[ih.bl == 'centro'].cat, 'uno'), 'Católicos entre hombres de 18-24 de centro, 2021-2022, sin ponderar')
     C.pct('cat_h_centro_fin_sp', pct(fh[fh.bl == 'centro'], fh[fh.bl == 'centro'].cat, 'uno'), 'Católicos entre hombres de 18-24 de centro, 2025-2026, sin ponderar')
     for an in ['2021', '2026']:
@@ -441,7 +460,7 @@ def leer_preelectoral(ruta_zip):
             estudio = os.path.basename(num[0]).split('_')[0]
             P = PREELECTORALES[estudio]
             nombre = lambda c: c.split(':')[0].strip().strip('"')
-            quiero = {'SEXO', P['edad'], 'ESCIDEOL', 'PESO'}
+            quiero = {'SEXO', P['edad'], 'ESCIDEOL', 'PESO', 'RELIGION'}
             d = pd.read_csv(io.BytesIO(zc.read(num[0])), sep=';', encoding='utf-8-sig', low_memory=False,
                             usecols=lambda c: nombre(c) in quiero)
     d.columns = [nombre(c) for c in d.columns]
@@ -451,7 +470,11 @@ def leer_preelectoral(ruta_zip):
         'sx': d.SEXO.map({1: 'Hombre', 2: 'Mujer'}),
         'ideologia': d.ESCIDEOL.where(d.ESCIDEOL.between(1, 10)).astype(float),
         'peso': d.PESO.astype(str).str.strip().str.replace(',', '.').astype(float),
+        # RELIGION: 1, católico practicante; 2, católico no practicante (comprobado con las etiquetas de los dos estudios)
+        'cat': d.RELIGION.isin([1, 2]),
+        'prac': d.RELIGION.eq(1),
     })
+    d['uno'] = 1.0
     assert d.sx.notna().all() and d.peso.gt(0).all(), estudio
     return estudio, huella, d
 
@@ -482,10 +505,29 @@ def preelectorales(rutas, C):
                 C.texto(f'{k}_jovenes', miles(len(x)), f'Entrevistas a personas de 18 a 24 años, {cuando}', len(x))
                 fila.update({'h': dato_media(M['h']), 'm': dato_media(M['m']), 'brecha': {'v': round(v, 3), 'pm': round(mg, 3)}})
                 medias[k] = (v, mg)
+                # sin ponderar (los dos preelectorales no ponderan igual), la muestra y la religión
+                sp = dif(*[media(x[x.sx == sx], 'ideologia', 'uno') for sx, s, nom in SX])
+                C.puntos(f'{k}_brecha_sp_18_24', sp[0], f'Brecha hombres − mujeres SIN PONDERAR, 18-24, {cuando}', 2, pm=sp[1])
+                medias[k + '_sp'] = sp
+                C.pct(f'{k}_mujeres_muestra', pct(x, x.sx == 'Mujer', 'uno'), f'Mujeres entre los entrevistados de 18-24, sin ponderar, {cuando}')
+                for sx, s, nom in SX:
+                    y = x[x.sx == sx]
+                    C.pct(f'{k}_cat_{s}_18_24', pct(y, y.cat, 'peso'), f'Se declara católico (practicante o no), {nom} de 18-24, {cuando}')
+                    C.pct(f'{k}_prac_{s}_18_24', pct(y, y.prac, 'peso'), f'Católico practicante, {nom} de 18-24, {cuando}')
+                # nietos y abuelos: hombres de 18-24 menos hombres de 65 y más
+                hv = media(d[d.edad.between(65, 200) & (d.sx == 'Hombre')], 'ideologia', 'peso')
+                assert hv['n'] >= MINIMO
+                C.media(f'{k}_h_65_mas', hv, f'Autoubicación media (1-10), hombres de 65 y más, {cuando}')
+                va, mga = dif(M['h'], hv)
+                assert va > 0, (k, va)  # el guion la escribe sin signo: los jóvenes, a la derecha de los mayores
+                C.puntos(f'{k}_nietos_abuelos', va, f'Hombres de 18-24 menos hombres de 65 y más, media, {cuando}', 2, pm=mga)
         out.append(fila)
     v = medias['pre26'][0] - medias['pre23'][0]
     C.puntos('pre_salto', v, 'Brecha de 18-24 en el preelectoral de 2026 menos la del de 2023', 2, signo=True,
              pm=math.hypot(medias['pre26'][1], medias['pre23'][1]))
+    C.puntos('pre_salto_mg', math.hypot(medias['pre26'][1], medias['pre23'][1]), 'Margen (±) de esa diferencia', 2)
+    C.puntos('pre_salto_sp', medias['pre26_sp'][0] - medias['pre23_sp'][0], 'La misma diferencia, sin ponderar', 2, signo=True,
+             pm=math.hypot(medias['pre26_sp'][1], medias['pre23_sp'][1]))
     return sorted(out, key=lambda f: f['hasta'])
 
 
@@ -549,6 +591,8 @@ def main():
         'preelectorales': pre,
         'a2021': {**momento(a21j), 'h65': h65(a21)},
         'ultimo': {'desde': u[0], 'hasta': u[-1], **momento(ulj), 'h65': h65(ult)},
+        # La referencia de los gráficos: la media de todos los entrevistados (todas las edades, los dos sexos).
+        'pais': {'a2021': dato_media(media(a21, 'ideologia', W)), 'ultimo': dato_media(media(ult, 'ideologia', W))},
         'edicion': {'version': EDICION, 'estudios': int(d.mes.nunique()), 'entrevistas': int(len(j)), 'desde': d.mes.min(), 'hasta': d.mes.max()},
     }
 

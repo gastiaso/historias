@@ -38,13 +38,13 @@ El CIS pregunta cada mes por la situación económica personal y por la de Espa�
 
 ### Los jóvenes
 
-El CIS pide a cada entrevistado que se sitúe en una escala del 1 (izquierda) al 10 (derecha). En el último año, los hombres de 18 a 24 años se sitúan de media en el 5,4 y las mujeres en el 4,2. En 2021 los separaban 0,5 puntos; ahora, 1,1. La historia sigue esa distancia por semestres y cuenta quién se ha movido:
+El CIS pide a cada entrevistado que se sitúe en una escala del 1 (izquierda) al 10 (derecha). En el último año, los hombres de 18 a 24 años se sitúan de media en el 5,4 y las mujeres en el 4,2; la media de todos los entrevistados es 4,7. En 2021 los separaba medio punto (0,45); ahora, más de uno (1,13 ±0,23). La historia sigue esa distancia por semestres y cuenta quién se ha movido:
 
-- **Ellos.** De 2021 al último año, la media de ellos sube 0,6 puntos (±0,2); la de ellas no cambia más allá del margen (−0,1 ±0,2). La derecha (del 7 al 10) pasa del 21 % al 34 % de ellos, tantos como la izquierda.
+- **Ellos.** De 2021 al último año, la media de ellos sube 0,6 puntos (±0,2); la de ellas no cambia más allá del margen (−0,1 ±0,2). La derecha (del 7 al 10) pasa del 21 % al 34 % de ellos, tantos como la izquierda. En 2021 ellos estaban en la media de todos los entrevistados; ahora están 0,7 puntos a su derecha.
 - **No es solo cosa de los más jóvenes.** De 25 a 34 años, la distancia pasa de 0,3 a 0,8 puntos. Entre los mayores de 65 no hay una distancia clara.
-- **Dos encuestas mucho mayores lo confirman.** En las preelectorales del CIS (29.201 entrevistas en junio de 2023 y 45.074 en octubre de 2026), la distancia entre los de 18 a 24 años es de 1,0 y de 1,2. Confirman el tamaño, no que haya crecido entre las dos fechas: la diferencia es menor que su margen de error.
-- **Abuelos y nietos.** En 2021, los hombres de 18 a 24 años y los de 65 y más estaban en el mismo punto (4,8). Hoy, en el 5,4 y el 4,4.
-- **Religión.** De 18 a 24 años, quienes se declaran católicos suben del 34,6 % al 39,2 %, a contracorriente de los mayores de 35. Toda la subida es de ellos (del 32,1 % al 42,4 %), y algo menos de la mitad se explica porque hay más jóvenes de derecha.
+- **Contraste con dos encuestas preelectorales del CIS.** Entre sus entrevistados hay 1.772 jóvenes de 18 a 24 años en junio de 2023 y 2.752 en octubre de 2026: más o menos, los de un año de barómetros. La distancia es de 1,00 y de 1,18: confirman el tamaño. Sobre la subida que dan los barómetros de 2026 (1,19 frente a 0,84 en los tres años y medio anteriores) no dicen nada: su diferencia cabe en su margen, y ese margen tampoco la descarta. No son una comprobación independiente: mismo instituto y mismo modo de entrevista.
+- **Abuelos y nietos.** En 2021, los hombres de 18 a 24 años y los de 65 y más estaban en el mismo punto (4,8). Hoy, en el 5,4 y el 4,4. Las dos preelectorales dan la misma distancia (0,29 en 2023 y 0,95 en 2026).
+- **Religión.** De 18 a 24 años, quienes se declaran católicos suben del 34,6 % al 39,2 %, a contracorriente de los mayores de 35. Toda la subida es de ellos (del 32,1 % al 42,4 %), y en torno a la mitad se explica porque hay más jóvenes de derecha. Los católicos practicantes suben también entre ellas.
 
 ## Datos
 
@@ -68,7 +68,7 @@ De la historia de los jóvenes, en `datos/jovenes/`:
 
 | Fichero | Contenido |
 |---|---|
-| [`serie.json`](https://gastiaso.github.io/historias/datos/jovenes/serie.json) | Autoubicación media de hombres y mujeres de 18 a 24 años por semestres, con margen y entrevistas, la distancia entre los dos y la media de los hombres de 65 y más. Aparte, las mismas medias en las dos encuestas preelectorales, con la huella de sus microdatos |
+| [`serie.json`](https://gastiaso.github.io/historias/datos/jovenes/serie.json) | Autoubicación media de hombres y mujeres de 18 a 24 años por semestres, con margen y entrevistas, la distancia entre los dos, la media de los hombres de 65 y más y la de todos los entrevistados. Aparte, las mismas medias en las dos encuestas preelectorales, con la huella de sus microdatos |
 | [`grupos.json`](https://gastiaso.github.io/historias/datos/jovenes/grupos.json) | Izquierda, centro y derecha por sexo; la distancia entre sexos por edad y por año de nacimiento; católicos por edad y por sexo, y dentro de cada bloque ideológico |
 | [`puntos.json`](https://gastiaso.github.io/historias/datos/jovenes/puntos.json) | La muestra de la nube: 120 entrevistas de 18 a 24 años por barómetro, elegidas en proporción a la ponderación (muestreo sistemático), con semilla fija |
 | [`texto.json`](https://gastiaso.github.io/historias/datos/jovenes/texto.json) | Todas las cifras que cita el texto, con su margen, sus entrevistas y qué es cada una |

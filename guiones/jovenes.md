@@ -1,6 +1,6 @@
 ---
 titulo: ¿Chicos de derechas, chicas de izquierdas?
-entradilla: En el último año, los hombres de 18 a 24 años se sitúan de media en el {ideo_h_18_24_ult} de la escala ideológica del CIS, y las mujeres en el {ideo_m_18_24_ult}; el centro está en el 5,5. En 2021 los separaban {brecha_18_24_21} puntos; ahora, {brecha_18_24_ult}. La distancia la han abierto ellos.
+entradilla: En el último año, los hombres de 18 a 24 años se sitúan de media en el {ideo_h_18_24_ult} de la escala ideológica del CIS, y las mujeres en el {ideo_m_18_24_ult}; la media de todos los entrevistados es {ideo_todos_ult}. En 2021 los separaba medio punto; ahora, más de uno. La distancia la han abierto ellos.
 firma: Guillermo Astiaso
 ---
 
@@ -16,6 +16,9 @@ Aquí está todo el texto de la historia. Mismo formato que guiones/vivienda.md 
   - Los porcentajes, como en las otras historias: {der_h_18_24_ult}, {der_h_18_24_ult:0} (sin decimales).
 - El apartado final «## rotulos» lleva los textos cortos de los gráficos.
 
+Un mismo gráfico puede llevar varios pasos seguidos (varios «## serie»). En el móvil, una tarjeta larga tapa el
+gráfico mientras se lee: conviene que ninguna pase de unas nueve líneas.
+
 Cortes semestrales: S1, de enero a junio (seis barómetros); S2, de julio a diciembre (cinco: no hay barómetro en agosto).
 -->
 
@@ -29,11 +32,23 @@ Cada punto es una de ellas, en su lugar de la escala: {puntos_por_barometro} por
 
 En 2021, ellos se situaban de media en el {ideo_h_18_24_21} y ellas en el {ideo_m_18_24_21}. Los separaban {brecha_18_24_21} puntos.
 
+Ellos estaban donde la media de todos los entrevistados, de cualquier edad ({ideo_todos_21}); ellas, algo a su izquierda.
+
 ## serie
 
 La distancia se abrió en 2022. En 2021 era de {brecha_18_24_21} puntos; en el segundo semestre de 2022, de {brecha_sem_2022s2}. Y ahí se quedó: entre {meseta_min} y {meseta_max} en los {meseta_semestres} semestres que van hasta finales de 2025.
 
-En el último año, de {ult_desde} a {ult_hasta}, es de {brecha_18_24_ult}, con un margen de ±{brecha_mg_18_24_ult}. Los barómetros de 2026 la dan algo mayor que en los tres años y medio anteriores, pero dos encuestas mucho más grandes no lo confirman. En las preelectorales del CIS (los rombos), la distancia era de {pre23_brecha_18_24} en {pre23_campo}, con {pre23_entrevistas} entrevistas, y es de {pre26_brecha_18_24} en {pre26_campo}, con {pre26_entrevistas}: la diferencia ({pre_salto}) es menor que su margen de error.
+En 2026, de enero a octubre, los barómetros la dan mayor: {brecha_18_24_a2026:2}, frente a {brecha_previos:2} con todas las entrevistas de esos tres años y medio. La diferencia ({salto_2026_previos:2}) supera por poco su margen (±{salto_2026_previos_mg:2}).
+
+## serie
+
+¿Hay con qué comprobarlo? El CIS hizo dos grandes encuestas preelectorales (los rombos). Entre sus entrevistados hay {pre23_jovenes} y {pre26_jovenes} jóvenes de 18 a 24 años: más o menos, los de un año de barómetros.
+
+La distancia era de {pre23_brecha_18_24:2} en {pre23_campo} y es de {pre26_brecha_18_24:2} en {pre26_campo}. La diferencia ({pre_salto:2}) cabe en su margen (±{pre_salto_mg:2}), pero ese margen es tan ancho que tampoco descarta la subida de los barómetros: ni la confirman ni la desmienten.
+
+## serie
+
+Tampoco son una comprobación independiente: las hace el mismo instituto, también por teléfono, y la de 2023 no ajustaba todavía por nivel de estudios.
 
 Lo que sí confirman es el tamaño: desde hace más de tres años, ellos y ellas están a un punto de distancia, más o menos.
 
@@ -41,11 +56,25 @@ Lo que sí confirman es el tamaño: desde hace más de tres años, ellos y ellas
 
 El primer salto es de ellos: de 2021 a 2023 pasan del {ideo_h_18_24_21} al {ideo_h_a2023}, mientras ellas apenas se mueven ({ideo_m_18_24_21} y {ideo_m_a2023}).
 
-En 2024 se desplazan los dos hacia la derecha, casi lo mismo, y la distancia no cambia. Coincide con dos cambios de método del CIS, en el enunciado de la pregunta y en la ponderación. No parecen la causa: el movimiento aparece también sin ponderar, y los mayores de 45 años, con la misma pregunta, no se mueven ({ideo_45_mas_a2023} y {ideo_45_mas_a2024}).
+En 2024 se desplazan los dos hacia la derecha, casi lo mismo, y la distancia no cambia. Coincide con dos cambios de método del CIS: el enunciado de la pregunta y la ponderación. Pueden tener parte: sin ponderar, el salto de finales de 2023 a principios de 2024 es de {escalon_sp_h:2} en ellos y {escalon_sp_m:2} en ellas, no de {escalon_h:2} y {escalon_m:2}.
+
+## serie
+
+Pero no lo explican todo. Sin ponderar, de 2023 a 2024 los hombres se mueven {desp24_sp_h_18_24:2} de 18 a 24 años, {desp24_sp_h_25_34:2} de 25 a 34, {desp24_sp_h_35_44:2} de 35 a 44 y casi nada a partir de los 45.
+
+Un enunciado nuevo puede pesar más en quien tiene la ideología menos asentada; un cambio real entre los jóvenes daría el mismo dibujo. Con estos datos no se distingue.
+
+## serie
 
 El último movimiento es de ellas, y es de vuelta: en 2026 están en el {ideo_m_a2026}, después del {ideo_m_2024_2025} de 2024 y 2025 y cerca del {ideo_m_a2023} de 2023. Ellos se quedan donde habían llegado: {ideo_h_2024_2025} y {ideo_h_a2026}.
 
 **De punta a punta, quienes se han movido son ellos: del {ideo_h_18_24_21} de 2021 al {ideo_h_18_24_ult} del último año. Ellas, del {ideo_m_18_24_21} al {ideo_m_18_24_ult}.**
+
+## serie
+
+Para situarlos: la línea discontinua es la media de todos los entrevistados, de cualquier edad. En 2021 ellos estaban ahí ({dist_pais_h_21:2}); ahora están {dist_pais_h_ult:2} a su derecha, más que ningún otro grupo de edad y sexo. Ellas estaban algo a su izquierda ({dist_pais_m_21:2}) y ahí siguen ({dist_pais_m_ult:2}).
+
+Los dos quedan por debajo del 5,5, que es el punto medio de una escala del 1 al 10.
 
 ## bloques
 
@@ -55,7 +84,9 @@ Entre ellas, la izquierda pasa del {izq_m_18_24_21:0} al {izq_m_18_24_ult:0}. Ta
 
 ## edades
 
-No es solo cosa de los más jóvenes. De 25 a 34 años la distancia pasa de {brecha_25_34_21} a {brecha_25_34_ult} puntos. A partir de los 45 es pequeña. Entre los mayores de 65 no hay una distancia clara: en los barómetros, ellas se sitúan algo más a la derecha; en la gran encuesta preelectoral de {pre26_campo}, no.
+No es solo cosa de los más jóvenes. De 25 a 34 años la distancia pasa de {brecha_25_34_21} a {brecha_25_34_ult} puntos. A partir de los 45 es pequeña.
+
+Entre los mayores de 65 no hay una distancia clara: en los barómetros y en la preelectoral de {pre23_campo}, ellas se sitúan algo más a la derecha; en la de {pre26_campo}, no.
 
 ## abuelos
 
@@ -63,13 +94,23 @@ En 2021, los hombres de 18 a 24 años y los de más de 65 estaban en el mismo pu
 
 No ocurrió a la vez. Los jóvenes se movieron hacia la derecha entre 2022 y 2024; los mayores, hacia la izquierda después: del {ideo_h_65_mas_a2024} de 2024 al {ideo_h_65_mas_a2026} de 2026.
 
-**En 2021 no había distancia entre abuelos y nietos. Hoy es de {nietos_abuelos_abs_ult} puntos.**
+## abuelos
+
+**En 2021 no había distancia entre abuelos y nietos. Hoy los separa casi un punto: {nietos_abuelos_abs_ult:2}.**
+
+Las dos encuestas preelectorales dan lo mismo: {pre23_nietos_abuelos:2} en {pre23_campo} y {pre26_nietos_abuelos:2} en {pre26_campo}.
 
 ## generaciones
 
-¿Han cambiado los jóvenes o han llegado otros jóvenes? Los datos apuntan a las dos cosas. Cuanto más joven es la generación, mayor es la distancia entre ellos y ellas: {brecha_coh_1986_1990_ult} puntos entre los nacidos de 1986 a 1990, {brecha_coh_1991_1996_ult} entre los de 1991 a 1996, {brecha_coh_1997_2002_ult} entre los de 1997 a 2002 y {brecha_coh_2003_2008_ult} entre los nacidos desde 2003.
+¿Han cambiado los jóvenes o han llegado otros jóvenes? Los datos apuntan a las dos cosas, sin poder separarlas del todo.
 
-Y dentro de cada generación también se ha abierto. Los nacidos entre 1997 y 2002 tenían de 19 a 24 años en 2021 y estaban a {brecha_coh_1997_2002_21} puntos. Hoy, con cinco años más, están a {brecha_coh_1997_2002_ult}.
+Han llegado otros. Los nacidos entre 1997 y 2002 tenían de 19 a 24 años en 2021 y estaban a {brecha_coh_1997_2002_21} puntos. Los nacidos desde 2003 tienen ahora de 18 a 23 y están a {brecha_coh_2003_2008_ult}.
+
+## generaciones
+
+Y los que ya estaban han cambiado. Los de 1997 a 2002, con cinco años más, están a {brecha_coh_1997_2002_ult}; los de 1991 a 1996 pasan de {brecha_coh_1991_1996_21} a {brecha_coh_1991_1996_ult}. Entre los de 1986 a 1990, la subida ({salto_coh_1986_1990:2}) cabe en su margen (±{salto_coh_mg_1986_1990:2}).
+
+En el último año, la distancia es mayor cuanto más joven es la generación. Pero eso mezcla generación y edad: en 2021 también era mayor entre los más jóvenes.
 
 ## religion
 
@@ -81,19 +122,35 @@ Toda la subida es de ellos: del {cat_h_18_24_21} al {cat_h_18_24_ult}. Entre ell
 
 En 2021 había más católicas que católicos entre los jóvenes. Ahora es al revés.
 
+## religion-sexo
+
+Con los practicantes es distinto: suben también entre ellas. En los barómetros, del {prac_h_18_24_21} al {prac_h_18_24_ult} entre ellos y del {prac_m_18_24_21} al {prac_m_18_24_ult} entre ellas, aunque esta segunda subida cabe en su margen.
+
+En las dos encuestas preelectorales suben igual en los dos, de 2023 a 2026: del {pre23_prac_h_18_24} al {pre26_prac_h_18_24} ellos y del {pre23_prac_m_18_24} al {pre26_prac_m_18_24} ellas.
+
 ## religion-ideologia
 
-¿Es una vuelta a la religión o es el mismo giro, visto desde otra pregunta? Algo menos de la mitad es lo segundo. Entre los hombres jóvenes de derecha se declara católico el {cat_h_der_fin:0} y entre los de izquierda el {cat_h_izq_fin:0}, lo mismo que hace cuatro años. Lo que ha cambiado es cuántos hay en cada lado: si el reparto ideológico fuese el de 2021 y 2022, los católicos habrían pasado del {cat_h_j_ini} al {cat_h_j_contrafactual}, y no al {cat_h_j_fin}.
+¿Es una vuelta a la religión o es el mismo giro, visto desde otra pregunta? Hay de las dos cosas. Para tener más entrevistas, aquí se comparan dos periodos de dos años: 2021-2022 y 2025-2026.
 
-El resto de la subida está en el centro: entre los que se colocan en el 5 o el 6, los católicos pasan del {cat_h_centro_ini:0} al {cat_h_centro_fin:0}.
+Entre los hombres jóvenes de derecha se declara católico el {cat_h_der_fin:0} y entre los de izquierda el {cat_h_izq_fin:0}, casi lo mismo que al principio. Lo que ha cambiado es cuántos hay en cada lado.
+
+## religion-ideologia
+
+Con el reparto ideológico de 2021 y 2022, los católicos habrían pasado del {cat_h_j_ini} al {cat_h_j_contrafactual}, y no al {cat_h_j_fin}. Eso explica en torno a la mitad de la subida.
+
+El resto está en el centro: entre los que se colocan en el 5 o el 6, los católicos pasan del {cat_h_centro_ini:0} al {cat_h_centro_fin:0}. Y los practicantes suben también entre ellas, que no han girado: no todo es ideología.
 
 ## letra-pequena
 
 No obstante, hay que tomar los datos con algo de cautela. Cada semestre reúne entre {n_semestre_min} y {n_semestre_max} entrevistas por sexo, y el último solo tiene {semestre_fin_barometros} barómetros: los márgenes son anchos, sobre todo al final.
 
-Cada vez es más difícil encontrar mujeres jóvenes para la encuesta: en 2021 eran el {mujeres_muestra_2021:0} de los entrevistados de 18 a 24 años y en 2026 el {mujeres_muestra_2026:0}. El CIS lo compensa dando más peso a cada una, y eso hace sus cifras menos estables.
-
 Y los barómetros solo entrevistan a personas con nacionalidad española.
+
+## letra-pequena
+
+Cada vez hay menos mujeres jóvenes entre los entrevistados: en 2021 eran el {mujeres_muestra_2021:0} de los de 18 a 24 años y en 2026 el {mujeres_muestra_2026:0}. En las preelectorales pasa lo mismo ({pre23_mujeres_muestra:0} y {pre26_mujeres_muestra:0}).
+
+El CIS lo compensa dando más peso a cada una. Eso hace sus cifras menos estables y deja una duda que el peso no resuelve: si las que contestan se parecen a las que no.
 
 ## cierre
 
@@ -111,7 +168,7 @@ mujeres: Mujeres
 hombres_jovenes: Hombres de 18 a 24
 hombres_mayores: Hombres de 65 y más
 distancia: Distancia entre los dos
-punto_medio: Centro de la escala (5,5)
+media_pais: Media de todos los entrevistados ({ideo_todos_ult})
 preelectoral: Preelectorales del CIS ({pre23_campo} y {pre26_campo})
 mas_derecha: Más a la derecha
 mas_izquierda: Más a la izquierda

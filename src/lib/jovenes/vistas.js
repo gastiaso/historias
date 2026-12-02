@@ -23,8 +23,9 @@ export const CAPA = {
 
 export const esReligion = (estado) => estado.startsWith('religion');
 
-/** Escala ideológica en los gráficos de medias: de 3,5 a 6, con el punto medio (5,5) marcado. */
-const ESCALA = { dominio: [3.5, 6], ticks: [4, 5, 6], formato: (v) => decimal(v, 0), referencia: 5.5 };
+/** Escala ideológica en los gráficos de medias: de 3,5 a 6, con la referencia marcada (la media de todos los
+    entrevistados, de cualquier edad, en el último año: serie.pais). */
+const escala = (referencia) => ({ dominio: [3.5, 6], ticks: [4, 5, 6], formato: (v) => decimal(v, 0), referencia });
 
 const conMargen = (v, lo, hi) => `${decimal(v, 2)} (${decimal(lo, 2)}–${decimal(hi, 2)})`;
 const pctMargen = (d) => `${porcentaje(d.v)} (${decimal(d.lo)}–${porcentaje(d.hi)})`;
@@ -84,14 +85,14 @@ function semestral(abuelos, s, r) {
 		id: abuelos ? 'abuelos' : 'serie',
 		x: s.semestres,
 		etiquetasX: años(s.semestres),
-		...ESCALA,
+		...escala(s.pais.ultimo.v),
 		ejes: { arriba: r.mas_derecha, abajo: r.mas_izquierda },
 		lineas: [A, B],
 		extras,
 		distancia: ['h', abuelos ? 'h65' : 'm'],
 		leyenda: [
 			{ forma: 'distancia', t: r.distancia },
-			{ forma: 'referencia', t: r.punto_medio },
+			{ forma: 'referencia', t: r.media_pais },
 			...(extras.length ? [{ forma: 'preelectoral', t: r.preelectoral }] : [])
 		],
 		discontinuoDesde: corto ? N - 2 : null,
@@ -150,7 +151,7 @@ function religion(porSexo, g, r) {
 }
 
 /** Filas con dos marcas unidas por un tramo: edades, generaciones y católicos por bloque ideológico. */
-export function vistaFilas(estado, grupos, r) {
+export function vistaFilas(estado, grupos, r, referencia) {
 	if (estado === 'religion-ideologia') return religionIdeologia(grupos, r);
 	const generaciones = estado === 'generaciones';
 	const lista = generaciones ? grupos.generaciones : grupos.edades;
@@ -186,14 +187,14 @@ export function vistaFilas(estado, grupos, r) {
 	});
 	return {
 		id: estado,
-		...ESCALA,
+		...escala(referencia),
 		unidad: '',
 		eje: r.escala,
 		leyenda: [
 			{ forma: 'lleno', clase: 'tinta', t: r.hombres },
 			{ forma: 'anillo', clase: 'tinta', t: r.mujeres },
 			{ forma: 'distancia', t: r.distancia },
-			{ forma: 'referencia', t: r.punto_medio }
+			{ forma: 'referencia', t: r.media_pais }
 		],
 		filas,
 		notas: [generaciones ? `${r.generaciones}. ${r.ultimo}` : r.ultimo]

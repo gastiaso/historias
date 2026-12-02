@@ -192,7 +192,7 @@ function tarjetaJovenes() {
 		<rect x="${x0}" y="${y0 - 52}" width="26" height="14" fill="${C.banda}"/>
 		<text x="${x0 + 36}" y="${y0 - 39}" font-size="16" font-weight="600" fill="${C.tinta}">${escapar(rotulo('distancia'))}</text>
 		${rejilla}${años}
-		<line x1="${x0}" x2="${x1}" y1="${Y(5.5)}" y2="${Y(5.5)}" stroke="${C.tinta3}" stroke-dasharray="5 4"/>
+		<line x1="${x0}" x2="${x1}" y1="${Y(s.pais.ultimo.v)}" y2="${Y(s.pais.ultimo.v)}" stroke="${C.tinta3}" stroke-dasharray="5 4"/>
 		<path d="${relleno}" fill="${C.banda}"/>
 		<path d="${linea(h)}" fill="none" stroke="${C.tinta}" stroke-width="3" stroke-linejoin="round"/>
 		<path d="${linea(m)}" fill="none" stroke="${C.tinta}" stroke-width="3" stroke-linejoin="round"/>
