@@ -1,6 +1,6 @@
 # Contando datos
 
-*Historias visuales con fuentes públicas.*
+*Historias visuales con datos públicos.*
 
 **Historias para leer con scroll, contadas con los barómetros del CIS: el gráfico cambia mientras avanza el texto.**
 
