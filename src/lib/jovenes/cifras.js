@@ -9,7 +9,7 @@
 
 import { decimal, entero } from '$lib/formato.js';
 
-const DISTANCIA = /^(brecha_(?!mg_|sp_|hom_|cis_|aut_)|meseta_(min|max)$|nietos_abuelos_abs_)/;
+const DISTANCIA = /^(brecha_(?!mg_|sp_|hom_|cis_|aut_)|meseta_(min|max)$|nietos_abuelos_abs_|l_(brecha|nietos|nietas)_)/;
 
 /** Margen con dos decimales: 4.659 → «4,66». */
 const dosDecimales = (v) => decimal(v, 2);

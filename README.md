@@ -14,7 +14,7 @@ Cada mes, el Centro de Investigaciones Sociológicas (CIS) pregunta a unas 4000 
 
 | Historia | Datos | Publicada |
 |---|---|---|
-| [**¿Chicos de derechas, chicas de izquierdas?**](https://gastiaso.github.io/historias/jovenes/) | 64 barómetros, de enero de 2021 a octubre de 2026: las 16.547 entrevistas a personas de 18 a 24 años y, para comparar, las de las demás edades (edición [`v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10)) | 3 de diciembre de 2026 |
+| [**¿Chicos de derechas, chicas de izquierdas?**](https://gastiaso.github.io/historias/jovenes/) | 64 barómetros, de enero de 2021 a octubre de 2026: las 16.547 entrevistas a personas de 18 a 24 años y, para comparar, las de las demás edades (edición [`v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10)). Para mirar veinte años atrás, los 160 barómetros de marzo de 2006 a diciembre de 2020, de los microdatos del CIS | 3 de diciembre de 2026 |
 | [**Dos países mirando la misma economía**](https://gastiaso.github.io/historias/economia/) | 63 barómetros con las preguntas de situación económica, de enero de 2021 a octubre de 2026 (260.159 entrevistas, edición [`v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10)) | 1 de diciembre de 2026 |
 | [**Cómo la vivienda se convirtió en el primer problema de España**](https://gastiaso.github.io/historias/vivienda/) | 64 barómetros, de enero de 2021 a octubre de 2026 (264.081 entrevistas, edición [`v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10)), y el *Barómetro de Vivienda 2026* (estudio 3532, avance de resultados) | 7 de noviembre de 2026 |
 
@@ -45,6 +45,7 @@ El CIS pide a cada entrevistado que se sitúe en una escala del 1 (izquierda) al
 - **Contraste con dos encuestas preelectorales del CIS.** Entre sus entrevistados hay 1.772 jóvenes de 18 a 24 años en junio de 2023 y 2.752 en octubre de 2026: más o menos, los de un año de barómetros. La distancia es de 1,00 y de 1,18: confirman el tamaño. Sobre la subida que dan los barómetros de 2026 (1,19 frente a 0,84 en los tres años y medio anteriores) no dicen nada: su diferencia cabe en su margen, y ese margen tampoco la descarta. No son una comprobación independiente: mismo instituto y mismo modo de entrevista.
 - **Abuelos y nietos.** En 2021, los hombres de 18 a 24 años y los de 65 y más estaban en el mismo punto (4,8). Hoy, en el 5,4 y el 4,4. Las dos preelectorales dan la misma distancia (0,29 en 2023 y 0,95 en 2026).
 - **Religión.** De 18 a 24 años, quienes se declaran católicos suben del 34,6 % al 39,2 %, a contracorriente de los mayores de 35. Toda la subida es de ellos (del 32,1 % al 42,4 %), y en torno a la mitad se explica porque hay más jóvenes de derecha. Los católicos practicantes suben también entre ellas.
+- **Veinte años.** Con los barómetros desde marzo de 2006, de 2006 a 2018 ellos y ellas de 18 a 24 años estaban en el mismo sitio (0,10 ±0,05 puntos). La distancia empieza a abrirse en 2019, todavía con entrevistas en persona, y no salta al pasar al teléfono en abril de 2020. Hasta 2020, los hombres jóvenes estaban todos los años a la izquierda de los de 65 y más; desde 2024, a su derecha. Y hasta 2023 había más católicas que católicos entre los jóvenes.
 
 ## Datos
 
@@ -72,6 +73,7 @@ De la historia de los jóvenes, en `datos/jovenes/`:
 | [`grupos.json`](https://gastiaso.github.io/historias/datos/jovenes/grupos.json) | Izquierda, centro y derecha por sexo; la distancia entre sexos por edad y por año de nacimiento; católicos por edad y por sexo, y dentro de cada bloque ideológico |
 | [`puntos.json`](https://gastiaso.github.io/historias/datos/jovenes/puntos.json) | La muestra de la nube: 120 entrevistas de 18 a 24 años por barómetro, elegidas en proporción a la ponderación (muestreo sistemático), con semilla fija |
 | [`texto.json`](https://gastiaso.github.io/historias/datos/jovenes/texto.json) | Todas las cifras que cita el texto, con su margen, sus entrevistas y qué es cada una |
+| [`larga.json`](https://gastiaso.github.io/historias/datos/jovenes/larga.json) | La serie larga, por años de 2006 a 2026: hombres y mujeres de 18 a 24 años, hombres de 65 y más y católicos de 18 a 24, con margen y entrevistas; qué es cada periodo y en qué modo se entrevistó; las cifras del texto que salen de ella (las que empiezan por `l_`) y la huella de los datos de partida |
 
 Se pueden descargar y reutilizar con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es), citando la autoría y, siempre, la fuente original (CIS).
 
@@ -134,12 +136,14 @@ python datos/preparar_vivienda.py RUTA/barometros_armonizados_v2026-10.parquet
 Rscript datos/preparar_monografico.R RUTA/3532-multi_A.xlsx RUTA/3532-multi01_A.xlsx
 python datos/preparar_economia.py RUTA/barometros_armonizados_v2026-10.parquet
 python datos/preparar_jovenes.py RUTA/barometros_armonizados_v2026-10.parquet RUTA/MD3411.zip RUTA/MD3584.zip
+python datos/preparar_jovenes_larga.py RUTA/barometros_armonizados_v2026-10.parquet RUTA/ANTIGUOS
 ```
 
 - El primero usa pandas y pyarrow, y lee el parquet de la [versión `v2026-10`](https://github.com/gastiaso/barometros/releases/tag/v2026-10) de *Barómetro a barómetro*. Escribe `serie.json`, `grupos.json` y `puntos.json` en `static/datos/vivienda/`.
 - El segundo usa readxl y jsonlite, y lee las tabulaciones del avance de resultados del estudio 3532 en la [web del CIS](https://www.cis.es/es/w/avance-de-resultados-del-estudio-3532-bar%C3%B3metro-de-vivienda-2026-). El segundo Excel, el de las grandes ciudades, es opcional. Escribe `monografico.json`.
 - El tercero usa pandas y pyarrow, y lee el mismo parquet. Escribe `serie.json`, `grupos.json`, `puntos.json` y `texto.json` en `static/datos/economia/`.
 - El cuarto, igual, en `static/datos/jovenes/`. Lee además los microdatos de las encuestas preelectorales del CIS de 2023 y 2026 (estudios 3411 y 3584, los ZIP tal como los publica el CIS), que sirven de contraste. Falla si la nube se aleja de las cifras del texto (más de una décima en la media de cada sexo).
+- El quinto escribe `larga.json`, la serie de 2006 a 2026 de la historia de los jóvenes. Une el parquet de la edición (desde 2021) con los barómetros de marzo de 2006 a 2020. `ANTIGUOS` es la copia de *Barómetro a barómetro* con su ampliación hacia atrás (lee los microdatos de cada estudio con la variable que da su inventario, y necesita pyreadstat) o, cuando esa ampliación esté publicada, su parquet. Con los mismos criterios, de 2021 a 2026 da las mismas cifras que el cuarto.
 
 ## Compartir
 
@@ -174,6 +178,7 @@ El workflow [`publicar.yml`](.github/workflows/publicar.yml) hace lo mismo en Gi
 - **Cada vez es más difícil entrevistar a mujeres jóvenes.** Eran el 49 % de los entrevistados de 18 a 24 años en 2021 y el 40 % en 2026. La ponderación lo compensa dándoles más peso, y eso hace sus cifras menos estables.
 - **Cambios de método en la escala ideológica.** El CIS cambió el enunciado de la pregunta en octubre de 2023 y la definición de estudios con que pondera en enero de 2024. La línea no se corta, pero lleva una marca. El desplazamiento de 2024 aparece también sin ponderar y casi no afecta a la distancia entre ellos y ellas.
 - **Los preelectorales son otra encuesta.** Se hacen en precampaña, con una muestra repartida por provincias y su propia ponderación, que en 2023 aún no ajustaba por estudios. Por eso van como contraste, en rombos, y no dentro de la serie.
+- **Veinte años, dos modos de entrevista.** Hasta marzo de 2020 el CIS entrevistaba en persona (con tableta desde noviembre de 2019); desde abril de 2020, por teléfono. En la serie larga las líneas se cortan ahí. Las distancias de una misma encuesta (ellos y ellas, nietos y abuelos, quién es más católico) se comparan mejor que los niveles: en persona, uno de cada cuatro jóvenes no se situaba en la escala, y por teléfono casi todos lo hacen. Antes de 2021, la ponderación es la del CIS (casi todos los barómetros son autoponderados, con cuotas de sexo y edad), no la homogénea con nivel de estudios.
 - **Generación y edad no se separan del todo.** Que la distancia sea mayor cuanto más joven es la generación puede deberse al año de nacimiento o a la edad. Dentro de cada generación también crece, y por eso la historia dice que los datos «apuntan» a las dos cosas.
 - **Nada de causas.** Las historias describen quién cita la vivienda y cuándo, o dónde se sitúa cada grupo. No explican por qué.
 

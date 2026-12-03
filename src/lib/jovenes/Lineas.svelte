@@ -1,7 +1,8 @@
 <!--
 	Líneas por semestres o por años (lo que dibujan lo decide vistas.js). Cada línea lleva su banda de margen, sus
 	marcas (punto lleno, anillo o cuadrado) y su nombre al final; la distancia entre dos líneas se rellena en teja.
-	Opcional: el punto medio de la escala, la marca de los cambios de método y el último tramo discontinuo.
+	Opcional: el punto medio de la escala, la marca de los cambios de método, el último tramo discontinuo y un salto
+	(vista.salto: las líneas, sus bandas y la distancia se cortan después de ese punto, como en un cambio de modo).
 	La primera vez que aparece la serie se dibuja con el scroll (revelado, de 0 a 1).
 -->
 <script>
@@ -52,6 +53,7 @@
 		let d = '';
 		let abierto = false;
 		for (let i = desde; i <= hasta; i++) {
+			if (vista.salto != null && i === vista.salto + 1) abierto = false;
 			if (v[i] == null) {
 				abierto = false;
 				continue;
@@ -63,24 +65,31 @@
 	}
 	const corte = $derived(vista.discontinuoDesde ?? N - 1);
 
-	function banda(lo, hi) {
-		const arriba = [];
-		const abajo = [];
-		for (let i = 0; i < N; i++) {
-			if (lo[i] == null || hi[i] == null) continue;
-			arriba.push(`${e.x(i).toFixed(1)},${e.y(hi[i]).toFixed(1)}`);
-			abajo.push(`${e.x(i).toFixed(1)},${e.y(lo[i]).toFixed(1)}`);
-		}
-		return arriba.length ? `M${arriba.join('L')}L${abajo.reverse().join('L')}Z` : '';
+	// Tramos que se dibujan seguidos: uno, o dos si hay salto.
+	const tramos = $derived(vista.salto != null ? [[0, vista.salto], [vista.salto + 1, N - 1]] : [[0, N - 1]]);
+
+	/** Área entre dos series (arriba y abajo), tramo a tramo. */
+	function area(sup, inf) {
+		return tramos
+			.map(([desde, hasta]) => {
+				const arriba = [];
+				const abajo = [];
+				for (let i = desde; i <= hasta; i++) {
+					if (sup[i] == null || inf[i] == null) continue;
+					arriba.push(`${e.x(i).toFixed(1)},${e.y(sup[i]).toFixed(1)}`);
+					abajo.push(`${e.x(i).toFixed(1)},${e.y(inf[i]).toFixed(1)}`);
+				}
+				return arriba.length ? `M${arriba.join('L')}L${abajo.reverse().join('L')}Z` : '';
+			})
+			.join('');
 	}
+	const banda = (lo, hi) => area(hi, lo);
 
 	// Relleno entre dos líneas: la distancia.
 	const relleno = $derived.by(() => {
 		if (!vista.distancia) return '';
 		const [a, b] = vista.distancia.map((id) => vista.lineas.find((l) => l.id === id));
-		const arriba = a.v.map((v, i) => `${e.x(i).toFixed(1)},${e.y(v).toFixed(1)}`);
-		const abajo = b.v.map((v, i) => `${e.x(i).toFixed(1)},${e.y(v).toFixed(1)}`).reverse();
-		return `M${arriba.join('L')}L${abajo.join('L')}Z`;
+		return area(a.v, b.v);
 	});
 
 	// Nombres al final, a la altura de su valor; si se pisan, se separan.

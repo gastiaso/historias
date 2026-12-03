@@ -11,6 +11,9 @@ export const CAPA = {
 	'nube-sexo': 'nube',
 	serie: 'lineas',
 	abuelos: 'lineas',
+	veinte: 'lineas',
+	'abuelos-veinte': 'lineas',
+	'religion-veinte': 'lineas',
 	religion: 'lineas',
 	'religion-sexo': 'lineas',
 	'letra-pequena': 'lineas',
@@ -22,6 +25,9 @@ export const CAPA = {
 };
 
 export const esReligion = (estado) => estado.startsWith('religion');
+
+/** Los estados de la serie larga (2006-2026), que leen larga.json. */
+export const LARGOS = new Set(['veinte', 'abuelos-veinte', 'religion-veinte']);
 
 /** Escala ideológica en los gráficos de medias: de 3,5 a 6, con la referencia marcada (la media de todos los
     entrevistados, de cualquier edad, en el último año: serie.pais). */
@@ -50,8 +56,9 @@ function años(semestres) {
 	return out;
 }
 
-/** Las líneas: semestres (serie, abuelos y los pasos de texto) o años (religión). */
-export function vistaLineas(estado, serie, grupos, r) {
+/** Las líneas: semestres (serie, abuelos y los pasos de texto), años (religión) o la serie larga. */
+export function vistaLineas(estado, serie, grupos, r, larga) {
+	if (LARGOS.has(estado)) return veinteAnios(estado, larga, r);
 	if (esReligion(estado)) return religion(estado === 'religion-sexo', grupos, r);
 	return semestral(estado === 'abuelos', serie, r);
 }
@@ -147,6 +154,68 @@ function religion(porSexo, g, r) {
 		notas: [{ icono: null, t: r.anio_parcial }],
 		globo: (i) =>
 			[R.anios[i], r.catolicos, ...lineas.map((l) => `${l.nombre}: ${pctMargen({ v: l.v[i], lo: l.lo[i], hi: l.hi[i] })} · ${entero(l.n[i])} entrevistas`)].join('\n')
+	};
+}
+
+/** Qué periodo es cada punto de la serie larga: un año, o el tramo que lo sustituye en el cambio de modo. */
+function periodo(p) {
+	const año = p.desde.slice(0, 4) === p.hasta.slice(0, 4) && p.desde.endsWith('-01') && p.hasta.endsWith('-12');
+	const cuando = año ? p.p : `De ${mes(p.desde)} a ${mes(p.hasta)}`;
+	const modo = p.telefono ? 'por teléfono' : p.tableta ? 'en persona (en papel y con tableta)' : 'en persona';
+	return `${cuando} · ${p.barometros} barómetros · ${modo}`;
+}
+
+/** La serie larga, de 2006 a hoy: hombres y mujeres de 18 a 24 años («veinte»), hombres jóvenes y mayores
+    («abuelos-veinte») o católicos de 18 a 24 años («religion-veinte»). Años naturales, salvo en el cambio de la
+    entrevista en persona al teléfono (abril de 2020), que se marca y donde las líneas se cortan. */
+function veinteAnios(estado, L, r) {
+	const P = L.periodos;
+	const salto = P.findIndex((p) => p.telefono) - 1; // último periodo en persona
+	const religion = estado === 'religion-veinte';
+	const abuelos = estado === 'abuelos-veinte';
+	const ultimo = (d, f) => ({ v: d[d.length - 1].v, t: f(d[d.length - 1].v) });
+	const pc = (v) => porcentaje(v, 0);
+	const lineas = religion
+		? [
+				{ id: 'h', ...columna(L.catolicos.h), forma: 'lleno', clase: 'azul', banda: true, nombre: r.hombres, final: ultimo(L.catolicos.h, pc) },
+				{ id: 'm', ...columna(L.catolicos.m), forma: 'anillo', clase: 'azul', banda: true, nombre: r.mujeres, final: ultimo(L.catolicos.m, pc) }
+			]
+		: [
+				{ id: 'h', ...columna(L.jovenes.h), forma: 'lleno', clase: 'tinta', banda: true, nombre: abuelos ? r.hombres_jovenes : r.hombres, final: ultimo(L.jovenes.h, decimal) },
+				abuelos
+					? { id: 'h65', ...columna(L.mayores_h), forma: 'cuadro', clase: 'tinta', banda: true, nombre: r.hombres_mayores, final: ultimo(L.mayores_h, decimal) }
+					: { id: 'm', ...columna(L.jovenes.m), forma: 'anillo', clase: 'tinta', banda: true, nombre: r.mujeres, final: ultimo(L.jovenes.m, decimal) }
+			];
+	const dist = abuelos ? L.nietos_abuelos : L.jovenes.brecha;
+	// En el eje, un año de cada cuatro: veintiún puntos no caben rotulados en el móvil.
+	const rotulados = new Set(['2006', '2010', '2014', '2018', '2022', '2026']);
+	return {
+		id: estado,
+		x: P.map((p) => p.p),
+		etiquetasX: P.map((p, i) => ({ t: p.p, pos: i })).filter((k) => rotulados.has(k.t)),
+		...(religion
+			? { dominio: [20, 80], ticks: [20, 40, 60, 80], formato: (v) => decimal(v, 0), unidad: ' %', referencia: null, ejes: null, titulo: r.catolicos_jovenes }
+			: { ...escala(null), ejes: { arriba: r.mas_derecha, abajo: r.mas_izquierda } }),
+		lineas,
+		extras: [],
+		distancia: religion ? null : ['h', abuelos ? 'h65' : 'm'],
+		leyenda: religion ? [] : [{ forma: 'distancia', t: r.distancia }],
+		discontinuoDesde: null,
+		metodo: { entre: salto },
+		salto,
+		notas: [
+			{ icono: 'aviso', t: r.modo },
+			{ icono: null, t: r.periodos_largos }
+		],
+		globo: (i) => {
+			const fila = (l) =>
+				religion
+					? `${l.nombre}: ${pctMargen({ v: l.v[i], lo: l.lo[i], hi: l.hi[i] })} · ${entero(l.n[i])} entrevistas`
+					: `${l.nombre}: ${conMargen(l.v[i], l.lo[i], l.hi[i])} · ${entero(l.n[i])} entrevistas`;
+			const out = [periodo(P[i]), ...(religion ? [r.catolicos] : []), ...lineas.map(fila)];
+			if (!religion) out.push(`${r.distancia}: ${conMargen(dist[i].v, dist[i].lo, dist[i].hi)}`);
+			return out.join('\n');
+		}
 	};
 }
 

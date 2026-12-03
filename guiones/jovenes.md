@@ -76,6 +76,24 @@ Para situarlos: la línea discontinua es la media de todos los entrevistados, de
 
 Los dos quedan por debajo del 5,5, que es el punto medio de una escala del 1 al 10.
 
+## veinte
+
+¿Y antes de 2021? El CIS hacía la misma pregunta mucho antes. Con sus {l_barometros_antes} barómetros de {l_desde} a 2020, que suman {l_entrevistas_antes} entrevistas más a personas de 18 a 24 años, la serie llega a veinte años.
+
+De 2006 a 2018, ellos y ellas estaban en el mismo sitio: los separaban {l_brecha_06_18:2} puntos de media, y ningún año más de {l_brecha_max_06_18:2}. Subían y bajaban a la vez.
+
+## veinte
+
+La distancia empieza a abrirse en 2019, cuando el CIS todavía entrevistaba en persona: {l_brecha_2019:2} de enero de 2019 a marzo de 2020.
+
+En abril de 2020 pasó al teléfono, y la distancia siguió donde estaba: {l_brecha_2020:2} de abril a diciembre. Tampoco cambió en el conjunto de los entrevistados ({l_brecha_todas_2019:2} y {l_brecha_todas_2020:2}). El salto grande llegó después, y fue de ellos.
+
+## veinte
+
+De 2006 a 2020, la media de los hombres jóvenes nunca pasó del {l_ideo_h_max_06_20}, al que llegó en {l_ideo_h_max_anio}. Desde 2023 está por encima del 5. Ellas siguen dentro de lo que se movían antes, entre el {l_ideo_m_min_06_20} y el {l_ideo_m_max_06_20}.
+
+Con una cautela: el modo de entrevista puede mover las medias. En persona no se situaba en la escala el {l_sin_persona:0} de los jóvenes; por teléfono, el {l_sin_telefono:0}. Lo que habrían contestado aquellos no se sabe.
+
 ## bloques
 
 En 2021 se colocaba en la derecha, del 7 al 10, el {der_h_18_24_21:0} de ellos. En el último año, el {der_h_18_24_ult:0}: tantos como en la izquierda ({izq_h_18_24_ult:0}).
@@ -100,6 +118,12 @@ No ocurrió a la vez. Los jóvenes se movieron hacia la derecha entre 2022 y 202
 
 Las dos encuestas preelectorales apuntan a lo mismo: {pre23_nietos_abuelos:2} en {pre23_campo} y {pre26_nietos_abuelos:2} en {pre26_campo}.
 
+## abuelos-veinte
+
+Con veinte años de barómetros, lo nuevo no es la distancia: es el orden. De 2006 a 2020, los hombres de 18 a 24 años estaban todos los años a la izquierda de los de 65 y más, a entre {l_nietos_min_06_20:2} y {l_nietos_max_06_20:2} puntos. De 2021 a 2023 estaban más o menos en el mismo punto; desde 2024, a su derecha.
+
+Entre las mujeres no ha pasado: las jóvenes siguen a la izquierda de las mayores. De 2006 a 2020 estaban a {l_nietas_06_20:2} puntos de ellas; en el último año, a {l_nietas_ult:2}.
+
 ## generaciones
 
 ¿Han cambiado los jóvenes o han llegado otros jóvenes? Los datos apuntan a las dos cosas, sin poder separarlas del todo.
@@ -111,6 +135,12 @@ Puede que hayan llegado otros. Los nacidos entre 1997 y 2002 tenían de 19 a 24 
 Y los que ya estaban han cambiado. Los de 1997 a 2002, con cinco años más, están a {brecha_coh_1997_2002_ult}; los de 1991 a 1996 pasan de {brecha_coh_1991_1996_21} a {brecha_coh_1991_1996_ult}. Entre los de 1986 a 1990, la subida ({salto_coh_1986_1990:2}) cabe en su margen (±{salto_coh_mg_1986_1990:2}).
 
 En el último año, la distancia es mayor cuanto más joven es la generación. Pero eso mezcla generación y edad: en 2021 también era mayor entre los más jóvenes.
+
+## generaciones
+
+Con los barómetros desde 2006 se ve mejor. Los nacidos entre 1991 y 1996 tenían entre {l_edad_coh_1991_1996_14_18} años de 2014 a 2018, y entonces ellos y ellas estaban en el mismo punto ({l_brecha_coh_1991_1996_14_18:2}). En el último año están a {brecha_coh_1991_1996_ult}.
+
+La distancia no la han traído solo los que acaban de llegar: se ha abierto también entre quienes llevaban años sin ella.
 
 ## religion
 
@@ -127,6 +157,12 @@ En 2021 había más católicas que católicos entre los jóvenes. Ahora es al re
 Con los practicantes es distinto: suben también entre ellas. En los barómetros, del {prac_h_18_24_21} al {prac_h_18_24_ult} entre ellos y del {prac_m_18_24_21} al {prac_m_18_24_ult} entre ellas, aunque esta segunda subida cabe en su margen.
 
 En las dos encuestas preelectorales suben igual en los dos, de 2023 a 2026: del {pre23_prac_h_18_24} al {pre26_prac_h_18_24} ellos y del {pre23_prac_m_18_24} al {pre26_prac_m_18_24} ellas.
+
+## religion-veinte
+
+Que ellos sean más católicos que ellas es nuevo. De {l_cat_anios_mas_ellas}, todos los años había más católicas que católicos entre los jóvenes: en 2006, el {l_cat_m_2006:0} de ellas y el {l_cat_h_2006:0} de ellos.
+
+Los dos porcentajes bajaron casi a la par hasta 2021. Parte de esa caída coincide con el paso al teléfono: de 2019 a 2020, del {l_cat_h_2019:0} al {l_cat_h_2020:0} entre ellos y del {l_cat_m_2019:0} al {l_cat_m_2020:0} entre ellas.
 
 ## religion-ideologia
 
@@ -154,7 +190,7 @@ El CIS lo compensa dando más peso a cada una. Eso hace sus cifras menos estable
 
 ## cierre
 
-Todos los datos de esta historia están en [*Barómetro a barómetro*](https://gastiaso.github.io/barometros/), con su método y sus márgenes de error.
+Los datos desde 2021 están en [*Barómetro a barómetro*](https://gastiaso.github.io/barometros/), con su método y sus márgenes de error. Los de {l_desde} a 2020 salen de los microdatos de los barómetros del CIS, con las mismas medidas.
 
 ## rotulos
 
@@ -191,3 +227,7 @@ periodo_fin: 2025-2026
 reparto: Bajo cada bloque, qué parte de ellos se sitúa en él en cada periodo
 fuente: Barómetros del CIS. Media de autoubicación entre quienes se sitúan en la escala. Ponderación homogénea con nivel de estudios. Bandas: margen de error al 95 %.
 fuente_religion: Barómetros del CIS. Porcentaje sobre el total de entrevistados. Ponderación homogénea con nivel de estudios. Bandas: margen de error al 95 %.
+modo: Hasta marzo de 2020, entrevista en persona (con tableta desde noviembre de 2019); desde abril, por teléfono
+periodos_largos: Años naturales, salvo 2019 (de enero de 2019 a marzo de 2020) y 2020 (de abril a diciembre). El último punto va de enero a {ultimo_mes}
+fuente_larga: Barómetros del CIS. Media de autoubicación entre quienes se sitúan en la escala. Hasta 2020, la ponderación del CIS (casi todos los barómetros son autoponderados); desde 2021, homogénea con nivel de estudios. Bandas: margen de error al 95 %.
+fuente_larga_religion: Barómetros del CIS. Porcentaje sobre el total de entrevistados de 18 a 24 años. Hasta 2020, la ponderación del CIS; desde 2021, homogénea con nivel de estudios. Bandas: margen de error al 95 %.

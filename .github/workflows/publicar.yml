@@ -50,7 +50,7 @@ jobs:
                    build/economia/index.html build/datos/economia/serie.json build/datos/economia/grupos.json \
                    build/datos/economia/puntos.json build/datos/economia/texto.json \
                    build/jovenes/index.html build/datos/jovenes/serie.json build/datos/jovenes/grupos.json \
-                   build/datos/jovenes/puntos.json build/datos/jovenes/texto.json \
+                   build/datos/jovenes/puntos.json build/datos/jovenes/texto.json build/datos/jovenes/larga.json \
                    build/compartir/sitio.png build/compartir/vivienda.png build/compartir/economia.png \
                    build/compartir/jovenes.png; do
             test -s "$f" || { echo "Falta $f"; exit 1; }

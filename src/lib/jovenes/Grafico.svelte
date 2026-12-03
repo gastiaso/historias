@@ -10,10 +10,10 @@
 	import Lineas from './Lineas.svelte';
 	import Barras from './Barras.svelte';
 	import Filas from './Filas.svelte';
-	import { CAPA, esReligion, vistaFilas, vistaLineas } from './vistas.js';
+	import { CAPA, LARGOS, esReligion, vistaFilas, vistaLineas } from './vistas.js';
 	import { margenes } from '$lib/motor/margenes.js';
 
-	let { estado, progreso, primero, enPortada, movil, serie, grupos, rotulos } = $props();
+	let { estado, progreso, primero, enPortada, movil, serie, grupos, larga, rotulos } = $props();
 
 	let w = $state(375);
 	let h = $state(740);
@@ -33,14 +33,18 @@
 		if (capa === 'lineas') ultimoLineas = estado;
 		if (capa === 'filas') ultimoFilas = estado;
 	});
-	const lineas = $derived(vistaLineas(capa === 'lineas' ? estado : ultimoLineas, serie, grupos, rotulos));
+	const lineas = $derived(vistaLineas(capa === 'lineas' ? estado : ultimoLineas, serie, grupos, rotulos, larga));
 	const filas = $derived(vistaFilas(capa === 'filas' ? estado : ultimoFilas, grupos, rotulos, serie.pais.ultimo.v));
 
 	// La serie se dibuja con el scroll solo la primera vez que aparece, y sin animación si así se ha pedido.
 	const revelado = $derived(
 		prefersReducedMotion.current || !primero || estado !== 'serie' ? 1 : Math.min(1, progreso / 0.35)
 	);
-	const fuente = $derived(esReligion(estado) ? rotulos.fuente_religion : rotulos.fuente);
+	const fuente = $derived(
+		LARGOS.has(estado)
+			? esReligion(estado) ? rotulos.fuente_larga_religion : rotulos.fuente_larga
+			: esReligion(estado) ? rotulos.fuente_religion : rotulos.fuente
+	);
 </script>
 
 <div class="grafico" bind:clientWidth={w} bind:clientHeight={h} use:margenes={{ selector: '[data-globo]', dato: 'globo' }}>

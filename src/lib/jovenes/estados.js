@@ -4,12 +4,15 @@ export const ESTADOS = {
 	nube: 'Nube de entrevistas a personas de 18 a 24 años, repartidas por la escala ideológica',
 	'nube-sexo': 'La nube se parte: hombres arriba y mujeres abajo, con las entrevistas de 2021 resaltadas y la media de cada uno',
 	serie: 'Dos líneas por semestres: hombres y mujeres de 18 a 24 años, con su margen y la distancia en teja. La primera vez se dibuja con el scroll',
+	veinte: 'Serie larga, por años desde 2006: hombres y mujeres de 18 a 24 años, con la distancia en teja y el paso de la entrevista en persona al teléfono (abril de 2020) marcado',
 	bloques: 'Barras: izquierda, centro y derecha, por sexo, en 2021 y en el último año',
 	edades: 'Por grupo de edad: la distancia entre hombres y mujeres, en 2021 y en el último año',
 	abuelos: 'Dos líneas por semestres: hombres de 18 a 24 años y hombres de 65 y más',
+	'abuelos-veinte': 'Serie larga, por años desde 2006: hombres de 18 a 24 años y hombres de 65 y más',
 	generaciones: 'Por año de nacimiento: la distancia entre hombres y mujeres, en 2021 y en el último año',
 	religion: 'Líneas por años: porcentaje que se declara católico en cada grupo de edad, con el de 18 a 24 resaltado',
 	'religion-sexo': 'Líneas por años: católicos de 18 a 24 años, hombres y mujeres',
+	'religion-veinte': 'Serie larga, por años desde 2006: católicos de 18 a 24 años, hombres y mujeres',
 	'religion-ideologia': 'Hombres de 18 a 24 años: católicos en la izquierda, el centro y la derecha, en 2021-2022 y en 2025-2026',
 	'letra-pequena': 'Vuelven las dos líneas de hombres y mujeres (paso de texto)',
 	cierre: 'Las dos líneas de hombres y mujeres, para cerrar'
@@ -48,6 +51,10 @@ export const ROTULOS = {
 	periodo_ini: 'Leyenda: primer periodo del paso «religion-ideologia»',
 	periodo_fin: 'Leyenda: segundo periodo del paso «religion-ideologia»',
 	reparto: 'Nota: qué es el porcentaje bajo cada bloque en el paso «religion-ideologia»',
+	modo: 'Nota de la marca de la serie larga: el paso de la entrevista en persona al teléfono',
+	periodos_largos: 'Nota de la serie larga: qué periodo es cada punto',
 	fuente: 'Fuente y medida de los gráficos de ideología, al pie',
-	fuente_religion: 'Fuente y medida de los gráficos de religión, al pie'
+	fuente_religion: 'Fuente y medida de los gráficos de religión, al pie',
+	fuente_larga: 'Fuente y medida de la serie larga de ideología (veinte, abuelos-veinte), al pie',
+	fuente_larga_religion: 'Fuente y medida de la serie larga de religión (religion-veinte), al pie'
 };

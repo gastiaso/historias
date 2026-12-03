@@ -7,11 +7,12 @@ import { escribirLista } from '$lib/vivienda/lista.js';
 import { aTexto } from '$lib/guion.js';
 
 export function load() {
-	const { cifras, guion, serie, grupos, lineaEdicion } = cargarJovenes();
+	const { cifras, guion, serie, grupos, larga, lineaEdicion } = cargarJovenes();
 	return {
 		guion,
 		serie,
 		grupos,
+		larga,
 		lineaEdicion,
 		compartir: { titulo: aTexto(guion.cabecera.titulo), descripcion: aTexto(guion.cabecera.entradilla) },
 		// Solo mientras se escribe (npm run dev): la lista de cifras y los avisos. No se publican.
